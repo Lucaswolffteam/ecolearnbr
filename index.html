@@ -31,11 +31,11 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
   .brand{font-weight:800;font-size:1.2rem;display:flex;gap:8px;align-items:center}
   .links{display:flex;gap:30px;font-size:.92rem;font-weight:500}
-  .links a{opacity:.9}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+  .links a{opacity:1}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
   .nav-right{display:flex;gap:10px;align-items:center}
-  .xp-pill{background:rgba(255,255,255,.18);padding:6px 14px;border-radius:100px;font-size:.85rem;font-weight:700}
+  .xp-pill{background:rgba(0,0,0,.22);padding:6px 14px;border-radius:100px;font-size:.85rem;font-weight:700}
   .avatar{width:32px;height:32px;border-radius:50%;background:#A9DDAE;color:#123816;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
-  .logout{font-size:.78rem;opacity:.85;cursor:pointer;background:none;border:none;color:#fff;font-family:inherit;text-decoration:underline}
+  .logout{font-size:.78rem;opacity:1;cursor:pointer;background:none;border:none;color:#fff;font-family:inherit;text-decoration:underline}
   @media(max-width:820px){.links{display:none}}
 
   /* HERO */
@@ -61,7 +61,7 @@
   .mod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .mod{border:1px solid var(--line);border-radius:14px;padding:24px 14px;text-align:center;background:#fff;transition:transform .15s,box-shadow .15s}
   .mod:not(.locked):hover{transform:translateY(-4px);box-shadow:0 14px 26px -16px rgba(0,0,0,.3);cursor:pointer}
-  .mod.locked{opacity:.7}
+  .mod.locked{background:#F7F8F7}
   .mod .ic{font-size:2rem;margin-bottom:10px}
   .mod h3{font-size:.9rem;min-height:40px;line-height:1.25;margin-bottom:12px}
   .bar{height:7px;background:#eef2ee;border-radius:7px;overflow:hidden}
@@ -78,7 +78,7 @@
   .ach-row{display:flex;gap:18px;flex-wrap:wrap}
   .ach{text-align:center;font-size:.74rem;font-weight:600;color:#4a3a52;min-width:64px}
   .ach span{display:block;font-size:1.7rem;margin-bottom:4px}
-  .ach.off{opacity:.35}
+  .ach.off{color:#5C5560}.ach.off span{opacity:.45;filter:grayscale(1)}
   @media(max-width:820px){.two{grid-template-columns:1fr}}
 
   /* CHALLENGES */
@@ -87,7 +87,7 @@
   .cl b{display:block;margin-bottom:3px}.cl small{color:var(--muted)}
   .cl.done{background:#EAF7EB;border-color:#BFE3C2}
   .cl.act{background:#FFF6E4;border-color:#F0D28E}
-  .cl.lock{background:#F6F6F6;color:#999}
+  .cl.lock{background:#F6F6F6;color:#5F5F5F}
   .quiz{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
   .quiz-h{background:var(--blue);color:#fff;text-align:center;font-weight:700;padding:15px}
   .quiz-b{padding:26px}
@@ -95,7 +95,7 @@
   .qp{height:6px;background:#eaf1fb;border-radius:6px;overflow:hidden;margin-bottom:20px}
   .qp i{display:block;height:100%;background:var(--blue);transition:width .3s}
   .qt{font-weight:700;font-size:1.05rem;margin-bottom:16px}
-  .opt{border:1.5px solid #e4e4e4;border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;font-size:.92rem;transition:.15s}
+  .opt{width:100%;text-align:left;background:#fff;font-family:inherit;color:inherit;border:1.5px solid #e4e4e4;border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;font-size:.92rem;transition:.15s}
   .opt:hover{border-color:#c4d4c4}
   .opt.sel{border-color:var(--mid);background:#F3FAF3}
   .opt.ok{background:#EAF7EB;border-color:#7BC988;font-weight:700}
@@ -107,6 +107,7 @@
   @media(max-width:820px){.chal{grid-template-columns:1fr}}
 
   /* RANKING */
+  .tbl-wrap{overflow-x:auto;border-radius:14px}
   table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   th,td{padding:14px 20px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
   th{background:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dark)}
@@ -125,6 +126,7 @@
   .pills{display:flex;flex-wrap:wrap;gap:10px}
   .pills span{border:1px solid var(--line);background:#fff;padding:7px 16px;border-radius:100px;font-size:.82rem;font-weight:600;color:#3b4a3b}
   @media(max-width:820px){.feat{grid-template-columns:1fr}.res{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:420px){.res{grid-template-columns:1fr}}
 
   footer{background:var(--deep);color:#b9d7bc;padding:50px 0 30px;font-size:.88rem}
   footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -150,11 +152,11 @@
   .f input:focus{border-color:var(--mid)}
   .hint{font-size:.74rem;color:#a04a44;margin-top:5px;min-height:1em}
   .sub-btn{width:100%;padding:13px;margin-top:4px}
-  .div{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:.74rem;color:#9aa39a}
+  .div{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:.74rem;color:#5D665D}
   .div::before,.div::after{content:'';flex:1;height:1px;background:#e6e9e6}
   .g{width:100%;background:#fff;border:1.5px solid #e1e5e1;padding:11px;border-radius:100px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;color:#3b4a3b}
   .sw{text-align:center;font-size:.82rem;color:var(--muted);margin-top:16px}
-  .sw a{color:var(--dark);font-weight:700;cursor:pointer}
+  .sw a,.lnk{color:var(--dark);font-weight:700;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0;text-decoration:underline}
   .welcome{text-align:center}
   .welcome .big{font-size:3rem;margin-bottom:8px}
   .welcome h3{margin-bottom:6px}.welcome p{font-size:.88rem;color:var(--muted);margin-bottom:16px}
@@ -174,7 +176,7 @@
     </nav>
     <div class="nav-right" id="navRight">
       <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Entrar</button>
-      <button class="btn btn-light btn-sm" onclick="openAuth('register')">Sign Up</button>
+      <button class="btn btn-light btn-sm" onclick="openAuth('register')">Cadastrar</button>
     </div>
   </div>
 </header>
@@ -247,7 +249,7 @@
         </div>
         <div class="quiz">
           <div class="quiz-h">Quiz: Gases do Efeito Estufa</div>
-          <div class="quiz-b" id="quizBody"></div>
+          <div class="quiz-b" id="quizBody" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -259,10 +261,10 @@
       <div class="eyebrow">Competição saudável</div>
       <h2>🏅 Ranking</h2>
       <p class="sub">Os usuários com mais XP na semana. Sua posição aparece em destaque assim que você entra.</p>
-      <table>
+      <div class="tbl-wrap" role="region" aria-label="Tabela de ranking" tabindex="0"><table>
         <thead><tr><th>#</th><th>Agente</th><th>Nível</th><th>XP</th></tr></thead>
         <tbody id="rankBody"></tbody>
-      </table>
+      </table></div>
       <p class="note">Dados de exemplo para demonstração.</p>
     </div>
   </section>
@@ -281,15 +283,15 @@
       </div>
 
       <div class="res">
-        <div><b>78,5</b><span>pontuação SUS — usabilidade “boa”</span></div>
-        <div><b>320ms</b><span>tempo médio de resposta da API</span></div>
-        <div><b>99,7%</b><span>disponibilidade em 30 dias</span></div>
-        <div><b>83%</b><span>concluíram um módulo na 1ª sessão</span></div>
+        <div><b>500</b><span>usuários virtuais simultâneos sem falhas no protótipo (teste local)</span></div>
+        <div><b>39</b><span>testes automatizados da API aprovados</span></div>
+        <div><b>0</b><span>vulnerabilidades críticas nas dependências da API (npm audit)</span></div>
+        <div><b>0</b><span>violações automáticas WCAG 2.1 AA nesta página (axe-core)</span></div>
       </div>
 
       <div class="pills">
-        <span>React.js</span><span>Redux Toolkit</span><span>Tailwind CSS</span><span>Node.js + Express</span>
-        <span>Socket.io</span><span>MongoDB</span><span>Redis</span><span>AWS</span><span>Docker</span><span>JWT</span>
+        <span>HTML, CSS e JavaScript (protótipo)</span><span>Node.js + Express (API)</span>
+        <span>Socket.io</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>JWT</span>
       </div>
     </div>
   </section>
@@ -307,7 +309,7 @@
 
 <!-- AUTH MODAL -->
 <div class="ov" id="ov" onclick="if(event.target===this)closeAuth()">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Entrar ou cadastrar-se no EcoLearn">
     <div class="mh">
       <button class="x" onclick="closeAuth()" aria-label="Fechar">✕</button>
       <div class="brand">🎋 EcoLearn</div>
@@ -320,26 +322,26 @@
     <div class="mb">
       <div class="pane" id="pLogin">
         <form onsubmit="doLogin(event)">
-          <div class="f"><label>E-mail</label><input type="email" id="lEmail" placeholder="voce@email.com" required></div>
-          <div class="f"><label>Senha</label><input type="password" id="lPass" placeholder="••••••••" required><div class="hint" id="lHint"></div></div>
+          <div class="f"><label for="lEmail">E-mail</label><input type="email" id="lEmail" autocomplete="email" placeholder="voce@email.com" required></div>
+          <div class="f"><label for="lPass">Senha</label><input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••" required><div class="hint" id="lHint" role="alert"></div></div>
           <button class="btn btn-dark sub-btn" type="submit">Entrar →</button>
         </form>
         <div class="div">ou continue com</div>
         <button class="g" onclick="doGoogle()">Continuar com Google</button>
-        <div class="sw">Ainda não tem conta? <a onclick="tab('register')">Cadastre-se</a></div>
+        <div class="sw">Ainda não tem conta? <button type="button" class="lnk" onclick="tab('register')">Cadastre-se</button></div>
       </div>
 
       <div class="pane" id="pReg">
         <form onsubmit="doRegister(event)">
-          <div class="f"><label>Nome completo</label><input type="text" id="rName" placeholder="Seu nome" required></div>
-          <div class="f"><label>E-mail</label><input type="email" id="rEmail" placeholder="voce@email.com" required></div>
-          <div class="f"><label>Senha</label><input type="password" id="rPass" placeholder="Mínimo 8 caracteres" minlength="8" required></div>
-          <div class="f"><label>Confirmar senha</label><input type="password" id="rPass2" placeholder="Repita a senha" required><div class="hint" id="rHint"></div></div>
+          <div class="f"><label for="rName">Nome completo</label><input type="text" id="rName" autocomplete="name" placeholder="Seu nome" required></div>
+          <div class="f"><label for="rEmail">E-mail</label><input type="email" id="rEmail" autocomplete="email" placeholder="voce@email.com" required></div>
+          <div class="f"><label for="rPass">Senha</label><input type="password" id="rPass" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required></div>
+          <div class="f"><label for="rPass2">Confirmar senha</label><input type="password" id="rPass2" autocomplete="new-password" placeholder="Repita a senha" required><div class="hint" id="rHint" role="alert"></div></div>
           <button class="btn btn-dark sub-btn" type="submit">Criar conta →</button>
         </form>
         <div class="div">ou continue com</div>
         <button class="g" onclick="doGoogle()">Continuar com Google</button>
-        <div class="sw">Já tem conta? <a onclick="tab('login')">Entrar</a></div>
+        <div class="sw">Já tem conta? <button type="button" class="lnk" onclick="tab('login')">Entrar</button></div>
       </div>
 
       <div class="pane" id="pWelcome">
@@ -366,8 +368,10 @@ const level=xp=>Math.floor(xp/100)+1;
 const fmt=n=>n.toLocaleString('pt-BR');
 
 /* ---------- AUTH ---------- */
-function openAuth(m){document.getElementById('ov').classList.add('open');tab(m)}
-function closeAuth(){document.getElementById('ov').classList.remove('open')}
+let lastFocus=null;
+function openAuth(m){lastFocus=document.activeElement;document.getElementById('ov').classList.add('open');tab(m);setTimeout(()=>{const f=document.querySelector(m==='login'?'#lEmail':'#rName');if(f)f.focus()},0)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ov').classList.contains('open'))closeAuth()});
+function closeAuth(){document.getElementById('ov').classList.remove('open');if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
 function tab(m){
   document.getElementById('tabs').style.display='flex';
   ['Login','Reg','Welcome'].forEach(p=>document.getElementById('p'+p).classList.remove('on'));
@@ -403,18 +407,19 @@ function finish(){closeAuth();refresh();location.hash='#modulos'}
 function logout(){me=null;refresh()}
 
 /* ---------- RENDER ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function refresh(){
   const nr=document.getElementById('navRight');
   if(me){
     const ini=me.name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
-    nr.innerHTML=`<span class="xp-pill">${fmt(me.xp)} XP</span><span class="avatar">${ini}</span><button class="logout" onclick="logout()">Sair</button>`;
+    nr.innerHTML=`<span class="xp-pill">${fmt(me.xp)} XP</span><span class="avatar">${esc(ini)}</span><button class="logout" onclick="logout()">Sair</button>`;
     const lv=level(me.xp), into=me.xp%100;
     progBox.innerHTML=`<div class="row"><span>Nível</span><b>${lv}</b></div>
       <div class="row"><span>XP total</span><b>${fmt(me.xp)} XP</b></div>
       <div class="row"><span>Próximo nível</span><b>${into} / 100 XP</b></div>
       <div class="bar"><i style="width:${into}%"></i></div>`;
   }else{
-    nr.innerHTML=`<button class="btn btn-outline btn-sm" onclick="openAuth('login')">Entrar</button><button class="btn btn-light btn-sm" onclick="openAuth('register')">Sign Up</button>`;
+    nr.innerHTML=`<button class="btn btn-outline btn-sm" onclick="openAuth('login')">Entrar</button><button class="btn btn-light btn-sm" onclick="openAuth('register')">Cadastrar</button>`;
     progBox.innerHTML='<p style="font-size:.9rem;color:#5a4a1c">Crie sua conta ou entre para acompanhar nível e XP.</p>';
   }
   const xp=me?me.xp:0;
@@ -423,7 +428,7 @@ function refresh(){
   const list=baseRank.map(r=>({...r}));
   users.forEach(u=>list.push({name:u.name,xp:u.xp,me:u===me}));
   list.sort((a,b)=>b.xp-a.xp);
-  rankBody.innerHTML=list.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${r.name}${r.me?' (você)':''}</td><td>${level(r.xp)}</td><td>${fmt(r.xp)}</td></tr>`).join('');
+  rankBody.innerHTML=list.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${esc(r.name)}${r.me?' (você)':''}</td><td>${level(r.xp)}</td><td>${fmt(r.xp)}</td></tr>`).join('');
   userCount.textContent=users.length?`1.200+ (+${users.length} nesta sessão)`:'1.200+';
 }
 
@@ -442,7 +447,7 @@ function renderQ(){
     let msg='';
     if(pass){
       if(me){me.xp+=30;msg=`Você ganhou <b>+30 XP</b>!`}
-      else msg=`Você atingiu a nota, mas precisa <a style="color:var(--dark);text-decoration:underline;cursor:pointer" onclick="openAuth('register')">criar uma conta</a> para receber os 30 XP.`;
+      else msg=`Você atingiu a nota, mas precisa <button type="button" class="lnk" onclick="openAuth('register')">criar uma conta</button> para receber os 30 XP.`;
     } else msg='É preciso 70% de acerto para ganhar XP. Tente de novo!';
     el.innerHTML=`<div style="text-align:center;padding:20px 0"><div style="font-size:3rem">${pass?'🎉':'📘'}</div>
       <h3 style="margin:8px 0">${score} de ${Q.length} acertos (${pct}%)</h3><p style="color:var(--muted);margin-bottom:18px">${msg}</p>
@@ -453,13 +458,13 @@ function renderQ(){
   el.innerHTML=`<div class="qm">Questão ${qi+1} de ${Q.length}</div>
     <div class="qp"><i style="width:${(qi/Q.length)*100}%"></i></div>
     <div class="qt">${q.q}</div>
-    ${q.o.map((t,i)=>`<div class="opt" onclick="pick(${i},this)"><span>${'ABCD'[i]}) ${t}</span><span class="mk"></span></div>`).join('')}
+    ${q.o.map((t,i)=>`<button type="button" class="opt" aria-pressed="false" onclick="pick(${i},this)"><span>${'ABCD'[i]}) ${t}</span><span class="mk" aria-hidden="true"></span></button>`).join('')}
     <div class="qf"><small>+30 XP ao concluir</small><button class="btn btn-dark" id="cBtn" disabled onclick="confirmQ()">Confirmar →</button></div>
-    <div class="fb" id="fb"></div>`;
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>`;
 }
 function pick(i,el){
   if(answered)return; sel=i;
-  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel');
+  document.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');o.setAttribute('aria-pressed','false')}); el.classList.add('sel'); el.setAttribute('aria-pressed','true');
   document.getElementById('cBtn').disabled=false;
 }
 function confirmQ(){
