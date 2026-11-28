@@ -188,6 +188,9 @@
   .lvl-track{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
   .lvl-step{flex:1;min-width:92px;text-align:center;font-size:.7rem;font-weight:700;color:#8a7a52;background:#fbf3d3;border-radius:10px;padding:8px 4px}
   .lvl-step.on{background:var(--dark);color:#fff}
+  .lvl-em{display:block;font-size:2.1rem;line-height:1.15;margin-bottom:4px}
+  .lvl-step{min-width:104px;padding:12px 6px;font-size:.74rem}
+  .lvl-title{font-size:1.2rem}
   .toast-wrap{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:200;max-width:calc(100vw - 32px)}
   .toast{background:var(--deep);color:#fff;border-radius:12px;padding:13px 16px;font-size:.88rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);animation:tin .25s ease}
   .toast b{color:#A9DDAE}
@@ -653,9 +656,9 @@ function renderProgress(){
     <div class="lvl-head"><div class="lvl-badge"><small>NÍVEL</small><b>${lv}</b></div>
       <div><div class="lvl-title">${L.em} ${esc(L.title)}</div><div class="lvl-sub">${xp} XP no total · ${next}</div></div></div>
     <div class="bar"><i style="width:${lv>=LEVELS.length?100:into}%"></i></div>
-    <div class="lvl-track">${LEVELS.map(l=>`<div class="lvl-step ${lv>=l.n?'on':''}">${l.em}<br>${esc(l.title)}</div>`).join('')}</div>`
+    <div class="lvl-track">${LEVELS.map(l=>`<div class="lvl-step ${lv>=l.n?'on':''}"><span class="lvl-em">${l.em}</span>${esc(l.title)}</div>`).join('')}</div>`
   : `<p style="font-size:.9rem;color:#5a4a1c">Crie sua conta ou entre para acompanhar nível, XP e conquistas.</p>
-     <div class="lvl-track">${LEVELS.map(l=>`<div class="lvl-step">${l.em}<br>${esc(l.title)}</div>`).join('')}</div>`;
+     <div class="lvl-track">${LEVELS.map(l=>`<div class="lvl-step"><span class="lvl-em">${l.em}</span>${esc(l.title)}</div>`).join('')}</div>`;
 
   $('modProg').innerHTML = MODULES.map(m=>{
     const done = profile ? profile.answered.filter(id=>id.startsWith(m.id+'-')).length : 0;
