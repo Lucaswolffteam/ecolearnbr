@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+
   :root{
     --dark:#2C7E32; --mid:#4B8D4F; --soft:#F1F7E9; --mod:#E8F6E7; --line:#E1E8E1;
     --yellow:#FFF6D9; --purple:#F3E5F6; --blue:#1976D3; --gray:#9D9D9D;
@@ -31,11 +32,11 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
   .brand{font-weight:800;font-size:1.2rem;display:flex;gap:8px;align-items:center}
   .links{display:flex;gap:30px;font-size:.92rem;font-weight:500}
-  .links a{opacity:1}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+  .links a{opacity:.9}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
   .nav-right{display:flex;gap:10px;align-items:center}
-  .xp-pill{background:rgba(0,0,0,.22);padding:6px 14px;border-radius:100px;font-size:.85rem;font-weight:700}
+  .xp-pill{background:rgba(255,255,255,.18);padding:6px 14px;border-radius:100px;font-size:.85rem;font-weight:700}
   .avatar{width:32px;height:32px;border-radius:50%;background:#A9DDAE;color:#123816;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
-  .logout{font-size:.78rem;opacity:1;cursor:pointer;background:none;border:none;color:#fff;font-family:inherit;text-decoration:underline}
+  .logout{font-size:.78rem;opacity:.85;cursor:pointer;background:none;border:none;color:#fff;font-family:inherit;text-decoration:underline}
   @media(max-width:820px){.links{display:none}}
 
   /* HERO */
@@ -61,7 +62,7 @@
   .mod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .mod{border:1px solid var(--line);border-radius:14px;padding:24px 14px;text-align:center;background:#fff;transition:transform .15s,box-shadow .15s}
   .mod:not(.locked):hover{transform:translateY(-4px);box-shadow:0 14px 26px -16px rgba(0,0,0,.3);cursor:pointer}
-  .mod.locked{background:#F7F8F7}
+  .mod.locked{opacity:.7}
   .mod .ic{font-size:2rem;margin-bottom:10px}
   .mod h3{font-size:.9rem;min-height:40px;line-height:1.25;margin-bottom:12px}
   .bar{height:7px;background:#eef2ee;border-radius:7px;overflow:hidden}
@@ -78,7 +79,7 @@
   .ach-row{display:flex;gap:18px;flex-wrap:wrap}
   .ach{text-align:center;font-size:.74rem;font-weight:600;color:#4a3a52;min-width:64px}
   .ach span{display:block;font-size:1.7rem;margin-bottom:4px}
-  .ach.off{color:#5C5560}.ach.off span{opacity:.45;filter:grayscale(1)}
+  .ach.off{opacity:.35}
   @media(max-width:820px){.two{grid-template-columns:1fr}}
 
   /* CHALLENGES */
@@ -87,7 +88,7 @@
   .cl b{display:block;margin-bottom:3px}.cl small{color:var(--muted)}
   .cl.done{background:#EAF7EB;border-color:#BFE3C2}
   .cl.act{background:#FFF6E4;border-color:#F0D28E}
-  .cl.lock{background:#F6F6F6;color:#5F5F5F}
+  .cl.lock{background:#F6F6F6;color:#999}
   .quiz{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
   .quiz-h{background:var(--blue);color:#fff;text-align:center;font-weight:700;padding:15px}
   .quiz-b{padding:26px}
@@ -95,7 +96,7 @@
   .qp{height:6px;background:#eaf1fb;border-radius:6px;overflow:hidden;margin-bottom:20px}
   .qp i{display:block;height:100%;background:var(--blue);transition:width .3s}
   .qt{font-weight:700;font-size:1.05rem;margin-bottom:16px}
-  .opt{width:100%;text-align:left;background:#fff;font-family:inherit;color:inherit;border:1.5px solid #e4e4e4;border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;font-size:.92rem;transition:.15s}
+  .opt{border:1.5px solid #e4e4e4;border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;font-size:.92rem;transition:.15s}
   .opt:hover{border-color:#c4d4c4}
   .opt.sel{border-color:var(--mid);background:#F3FAF3}
   .opt.ok{background:#EAF7EB;border-color:#7BC988;font-weight:700}
@@ -107,7 +108,6 @@
   @media(max-width:820px){.chal{grid-template-columns:1fr}}
 
   /* RANKING */
-  .tbl-wrap{overflow-x:auto;border-radius:14px}
   table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   th,td{padding:14px 20px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
   th{background:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dark)}
@@ -126,7 +126,6 @@
   .pills{display:flex;flex-wrap:wrap;gap:10px}
   .pills span{border:1px solid var(--line);background:#fff;padding:7px 16px;border-radius:100px;font-size:.82rem;font-weight:600;color:#3b4a3b}
   @media(max-width:820px){.feat{grid-template-columns:1fr}.res{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:420px){.res{grid-template-columns:1fr}}
 
   footer{background:var(--deep);color:#b9d7bc;padding:50px 0 30px;font-size:.88rem}
   footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -152,18 +151,55 @@
   .f input:focus{border-color:var(--mid)}
   .hint{font-size:.74rem;color:#a04a44;margin-top:5px;min-height:1em}
   .sub-btn{width:100%;padding:13px;margin-top:4px}
-  .div{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:.74rem;color:#5D665D}
+  .div{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:.74rem;color:#9aa39a}
   .div::before,.div::after{content:'';flex:1;height:1px;background:#e6e9e6}
   .g{width:100%;background:#fff;border:1.5px solid #e1e5e1;padding:11px;border-radius:100px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;color:#3b4a3b}
   .sw{text-align:center;font-size:.82rem;color:var(--muted);margin-top:16px}
-  .sw a,.lnk{color:var(--dark);font-weight:700;cursor:pointer;background:none;border:none;font:inherit;font-weight:700;padding:0;text-decoration:underline}
+  .sw a{color:var(--dark);font-weight:700;cursor:pointer}
   .welcome{text-align:center}
   .welcome .big{font-size:3rem;margin-bottom:8px}
   .welcome h3{margin-bottom:6px}.welcome p{font-size:.88rem;color:var(--muted);margin-bottom:16px}
   .bp{display:inline-block;background:var(--soft);padding:8px 16px;border-radius:100px;font-size:.8rem;font-weight:700;margin-bottom:18px}
+
+  /* ---------- NOVOS COMPONENTES ---------- */
+  .mode-banner{background:#FFF6D9;color:#5a4a1c;font-size:.82rem;text-align:center;padding:8px 16px;border-bottom:1px solid #f0d28e}
+  .mode-banner.live{background:#EAF7EB;color:#1d5a24;border-color:#BFE3C2}
+  .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .mtab{border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:9px 16px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;color:#3b4a3b;display:flex;gap:6px;align-items:center}
+  .mtab:hover{border-color:var(--mid)}
+  .mtab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .mtab .ck{font-size:.8rem}
+  .qinfo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+  .expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:.86rem;color:#2c3a2c;line-height:1.5}
+  .expl.bad{background:#FBEBEA;color:#6b2a25}
+  .gain{display:inline-block;background:var(--yellow);color:#5a4a1c;font-weight:700;font-size:.74rem;padding:2px 9px;border-radius:100px;margin-left:8px}
+  .lvl-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .lvl-badge{width:58px;height:58px;border-radius:16px;background:var(--dark);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+  .lvl-badge small{font-size:.58rem;font-weight:600;opacity:.8;letter-spacing:.1em}
+  .lvl-badge b{font-size:1.5rem}
+  .lvl-title{font-weight:800;font-size:1.1rem;color:#3d3312}
+  .lvl-sub{font-size:.8rem;color:#5a4a1c}
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .ach2{background:#fff;border-radius:12px;padding:14px 12px;text-align:center;font-size:.76rem;font-weight:600;color:#4a3a52;border:1px solid #e6d3ea}
+  .ach2 .em{font-size:1.8rem;display:block;margin-bottom:4px}
+  .ach2 small{display:block;font-weight:500;color:var(--muted);margin-top:3px;font-size:.7rem;line-height:1.3}
+  .ach2.off{opacity:.45;filter:grayscale(1)}
+  .ach2 .xp{display:inline-block;margin-top:6px;background:var(--yellow);color:#5a4a1c;border-radius:100px;padding:1px 8px;font-size:.68rem}
+  .lvl-track{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+  .lvl-step{flex:1;min-width:92px;text-align:center;font-size:.7rem;font-weight:700;color:#8a7a52;background:#fbf3d3;border-radius:10px;padding:8px 4px}
+  .lvl-step.on{background:var(--dark);color:#fff}
+  .toast-wrap{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:200;max-width:calc(100vw - 32px)}
+  .toast{background:var(--deep);color:#fff;border-radius:12px;padding:13px 16px;font-size:.88rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);animation:tin .25s ease}
+  .toast b{color:#A9DDAE}
+  @keyframes tin{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+  .saving{font-size:.72rem;color:#d6ecd8;margin-right:4px}
+  .hint.ok{color:#2c7a34}
+  .cl.clickable{cursor:pointer}
 </style>
 </head>
 <body>
+
+<div class="mode-banner" id="modeBanner"></div>
 
 <header>
   <div class="wrap nav">
@@ -174,10 +210,7 @@
       <a href="#ranking">Ranking</a>
       <a href="#sobre">Sobre</a>
     </nav>
-    <div class="nav-right" id="navRight">
-      <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Entrar</button>
-      <button class="btn btn-light btn-sm" onclick="openAuth('register')">Cadastrar</button>
-    </div>
+    <div class="nav-right" id="navRight"></div>
   </div>
 </header>
 
@@ -186,10 +219,10 @@
     <div class="wrap">
       <div>
         <h1>Aprenda. Jogue. Preserve.</h1>
-        <p>Educação ambiental gamificada para todos. Estude em módulos, enfrente desafios, ganhe XP e suba de nível na Jornada do Agente Ambiental.</p>
+        <p>Educação ambiental gamificada para todos. Responda a 60 questões em 5 temas, desbloqueie conquistas e suba de nível na Jornada do Agente Ambiental.</p>
         <div class="cta">
-          <button class="btn btn-light" onclick="openAuth('register')">Começar agora →</button>
-          <a href="#modulos"><button class="btn btn-outline" style="padding:13px 28px">Conhecer os módulos</button></a>
+          <button class="btn btn-light" id="ctaStart">Começar agora →</button>
+          <a href="#desafios"><button class="btn btn-outline" style="padding:13px 28px">Ir para o quiz</button></a>
         </div>
       </div>
       <div class="globe">🌍</div>
@@ -199,99 +232,72 @@
   <div class="stats">
     <div class="wrap">
       <span>📖 Módulos: <b>5</b></span>
-      <span>🎯 Desafios: <b>24</b></span>
-      <span>👥 Usuários: <b id="userCount">1.200+</b></span>
-      <span>⭐ Avaliação: <b>4.8/5</b></span>
+      <span>🎯 Questões: <b>60</b></span>
+      <span>🏆 Conquistas: <b id="achTotal">0</b></span>
+      <span>⭐ Níveis: <b>6</b></span>
     </div>
   </div>
 
-  <!-- MODULOS -->
   <section id="modulos">
     <div class="wrap">
       <div class="eyebrow">Trilha de aprendizagem</div>
-      <h2>🌿 Módulos de Aprendizagem</h2>
-      <p class="sub">Cinco temas ambientais com artigos, vídeos, infográficos, quizzes e missões. Complete um módulo para liberar o próximo.</p>
-
-      <div class="mod-grid">
-        <a class="mod" href="#desafios"><div class="ic">🌡️</div><h3>Mudanças Climáticas</h3><div class="bar"><i style="width:65%"></i></div><small>65% concluído</small></a>
-        <div class="mod"><div class="ic">🦋</div><h3>Biodiversidade e Ecossistemas</h3><div class="bar"><i style="width:35%"></i></div><small>35% concluído</small></div>
-        <div class="mod"><div class="ic">♻️</div><h3>Resíduos Sólidos</h3><div class="bar"><i style="width:17%"></i></div><small>17% concluído</small></div>
-        <div class="mod locked"><div class="ic">💧</div><h3>Recursos Hídricos</h3><small>Bloqueado 🔒</small></div>
-        <div class="mod locked"><div class="ic">🛍️</div><h3>Consumo Sustentável</h3><small>Bloqueado 🔒</small></div>
-      </div>
+      <h2>🌿 Seu progresso e conquistas</h2>
+      <p class="sub">Cada resposta certa vale XP e cada conquista desbloqueada acrescenta XP extra, fazendo você subir de nível. A cada 100 XP, um novo nível.</p>
 
       <div class="two">
         <div class="card-y">
-          <h3>⭐ Seu Progresso</h3>
-          <div id="progBox"><p style="font-size:.9rem;color:#5a4a1c">Crie sua conta ou entre para acompanhar nível e XP.</p></div>
+          <h3>⭐ Seu nível</h3>
+          <div id="progBox"></div>
         </div>
         <div class="card-p">
-          <h3>🏆 Conquistas</h3>
-          <div class="ach-row" id="achRow"></div>
+          <h3>🧩 Módulos</h3>
+          <div id="modProg" style="display:grid;gap:10px"></div>
         </div>
       </div>
+
+      <h3 style="margin:34px 0 14px;font-size:1.1rem">🏆 Conquistas</h3>
+      <div class="ach-grid" id="achGrid"></div>
     </div>
   </section>
 
-  <!-- DESAFIOS -->
   <section id="desafios" class="alt">
     <div class="wrap">
-      <div class="eyebrow">Mudanças Climáticas</div>
-      <h2>🎯 Desafios</h2>
-      <p class="sub">Responda ao quiz, acerte pelo menos 70% e ganhe 30 XP. Feedback imediato em cada questão.</p>
-
-      <div class="chal">
-        <div>
-          <div class="cl done"><b>✅ Quiz: Efeito Estufa</b><small>10 questões • 30 XP • Concluído</small></div>
-          <div class="cl act"><b>▶ Quiz: Gases do Efeito Estufa</b><small>4 questões • 30 XP • Em andamento</small></div>
-          <div class="cl lock"><b>🔒 Missão: Pegada de Carbono</b><small>Atividade prática • 50 XP</small></div>
-          <div class="cl lock"><b>🔒 Missão: Acordo de Paris</b><small>Bloqueado • Complete o anterior</small></div>
-        </div>
-        <div class="quiz">
-          <div class="quiz-h">Quiz: Gases do Efeito Estufa</div>
-          <div class="quiz-b" id="quizBody" aria-live="polite"></div>
-        </div>
+      <div class="eyebrow">Quiz</div>
+      <h2>🎯 Desafios: 60 questões em 5 módulos</h2>
+      <p class="sub">Escolha um módulo e responda às 12 questões. Cada acerto vale <b>5 XP</b> (uma vez por questão). Com 70% ou mais você conclui o módulo e ganha a conquista dele.</p>
+      <div class="mtabs" id="mtabs"></div>
+      <div class="quiz">
+        <div class="quiz-h" id="quizHead"></div>
+        <div class="quiz-b" id="quizBody"></div>
       </div>
     </div>
   </section>
 
-  <!-- RANKING -->
   <section id="ranking">
     <div class="wrap">
       <div class="eyebrow">Competição saudável</div>
       <h2>🏅 Ranking</h2>
-      <p class="sub">Os usuários com mais XP na semana. Sua posição aparece em destaque assim que você entra.</p>
-      <div class="tbl-wrap" role="region" aria-label="Tabela de ranking" tabindex="0"><table>
-        <thead><tr><th>#</th><th>Agente</th><th>Nível</th><th>XP</th></tr></thead>
+      <p class="sub" id="rankSub"></p>
+      <table>
+        <thead><tr><th>#</th><th>Agente</th><th>Nível</th><th>Conquistas</th><th>XP</th></tr></thead>
         <tbody id="rankBody"></tbody>
-      </table></div>
-      <p class="note">Dados de exemplo para demonstração.</p>
+      </table>
+      <p class="note" id="rankNote"></p>
     </div>
   </section>
 
-  <!-- SOBRE -->
   <section id="sobre" class="alt">
     <div class="wrap">
       <div class="eyebrow">Sobre o projeto</div>
       <h2>Feito para engajar, pensado para ensinar</h2>
       <p class="sub">A EcoLearn nasceu como Trabalho de Conclusão de Curso no Centro Universitário Newton Paiva Wyden, unindo Ciência da Computação, Sistemas de Informação e Engenharia de Produção.</p>
-
       <div class="feat">
-        <div><div class="k">⚡</div><h3>Pontos de experiência</h3><p>10 XP por artigo, 15 por vídeo, 30 por quiz e 50 por missão. Um nível a cada 100 XP.</p></div>
-        <div><div class="k">🔥</div><h3>Streak diário</h3><p>+10 XP por dia consecutivo de acesso para transformar estudo em hábito.</p></div>
-        <div><div class="k">🏅</div><h3>Badges e ranking</h3><p>Eco-Iniciante, Guardião Verde e Mestre Sustentável, com ranking semanal e geral.</p></div>
+        <div><div class="k">⚡</div><h3>Pontos de experiência</h3><p>5 XP por acerto, mais XP extra em cada conquista. Um nível a cada 100 XP.</p></div>
+        <div><div class="k">🧠</div><h3>Feedback imediato</h3><p>Cada resposta vem com uma explicação, para você aprender também quando errar.</p></div>
+        <div><div class="k">☁️</div><h3>Progresso salvo na nuvem</h3><p>Com a conta, seu XP e suas conquistas ficam guardados e acompanham você em qualquer aparelho.</p></div>
       </div>
-
-      <div class="res">
-        <div><b>500</b><span>usuários virtuais simultâneos sem falhas no protótipo (teste local)</span></div>
-        <div><b>39</b><span>testes automatizados da API aprovados</span></div>
-        <div><b>0</b><span>vulnerabilidades críticas nas dependências da API (npm audit)</span></div>
-        <div><b>0</b><span>violações automáticas WCAG 2.1 AA nesta página (axe-core)</span></div>
-      </div>
-
       <div class="pills">
-        <span>HTML, CSS e JavaScript (protótipo)</span><span>Node.js + Express (API)</span>
-        <span>Socket.io</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>JWT</span>
+        <span>HTML + JavaScript</span><span>Firebase Authentication</span><span>Cloud Firestore</span><span>GitHub Pages</span>
       </div>
     </div>
   </section>
@@ -302,14 +308,16 @@
     <div><h4>🎋 EcoLearn</h4><p>Educação ambiental gamificada,<br>gratuita e acessível.</p></div>
     <div><h4>Instituição</h4><p>Centro Universitário Newton Paiva Wyden<br>Belo Horizonte — MG, 2026</p></div>
     <div><h4>Autoria</h4><ul><li>Igor Moreira Brito Silva</li><li>Glauber Marcos Ferreira da Silva</li><li>Lucas Fernandes Moreira Moura</li><li>Marcelo Henrique Lima Veloso</li></ul></div>
-    <div><h4>Orientação</h4><p>Prof. Fernando Cabral Lage</p></div>
+    <div><h4>Orientação</h4><p>Prof. Otaviano Martins Monteiro</p></div>
     <div class="legal">ODS 4 · Educação de Qualidade — ODS 13 · Ação contra a Mudança Global do Clima — ODS 15 · Vida Terrestre</div>
   </div>
 </footer>
 
-<!-- AUTH MODAL -->
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+<!-- MODAL DE AUTENTICAÇÃO -->
 <div class="ov" id="ov" onclick="if(event.target===this)closeAuth()">
-  <div class="modal" role="dialog" aria-modal="true" aria-label="Entrar ou cadastrar-se no EcoLearn">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Entrar ou criar conta">
     <div class="mh">
       <button class="x" onclick="closeAuth()" aria-label="Fechar">✕</button>
       <div class="brand">🎋 EcoLearn</div>
@@ -323,33 +331,33 @@
       <div class="pane" id="pLogin">
         <form onsubmit="doLogin(event)">
           <div class="f"><label for="lEmail">E-mail</label><input type="email" id="lEmail" autocomplete="email" placeholder="voce@email.com" required></div>
-          <div class="f"><label for="lPass">Senha</label><input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••" required><div class="hint" id="lHint" role="alert"></div></div>
-          <button class="btn btn-dark sub-btn" type="submit">Entrar →</button>
+          <div class="f"><label for="lPass">Senha</label><input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••" required><div class="hint" id="lHint"></div></div>
+          <button class="btn btn-dark sub-btn" id="lBtn" type="submit">Entrar →</button>
         </form>
         <div class="div">ou continue com</div>
         <button class="g" onclick="doGoogle()">Continuar com Google</button>
-        <div class="sw">Ainda não tem conta? <button type="button" class="lnk" onclick="tab('register')">Cadastre-se</button></div>
+        <div class="sw">Ainda não tem conta? <a onclick="tab('register')">Cadastre-se</a></div>
       </div>
 
       <div class="pane" id="pReg">
         <form onsubmit="doRegister(event)">
-          <div class="f"><label for="rName">Nome completo</label><input type="text" id="rName" autocomplete="name" placeholder="Seu nome" required></div>
+          <div class="f"><label for="rName">Nome completo</label><input type="text" id="rName" autocomplete="name" placeholder="Seu nome" required minlength="2"></div>
           <div class="f"><label for="rEmail">E-mail</label><input type="email" id="rEmail" autocomplete="email" placeholder="voce@email.com" required></div>
           <div class="f"><label for="rPass">Senha</label><input type="password" id="rPass" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required></div>
-          <div class="f"><label for="rPass2">Confirmar senha</label><input type="password" id="rPass2" autocomplete="new-password" placeholder="Repita a senha" required><div class="hint" id="rHint" role="alert"></div></div>
-          <button class="btn btn-dark sub-btn" type="submit">Criar conta →</button>
+          <div class="f"><label for="rPass2">Confirmar senha</label><input type="password" id="rPass2" autocomplete="new-password" placeholder="Repita a senha" required><div class="hint" id="rHint"></div></div>
+          <button class="btn btn-dark sub-btn" id="rBtn" type="submit">Criar conta →</button>
         </form>
         <div class="div">ou continue com</div>
         <button class="g" onclick="doGoogle()">Continuar com Google</button>
-        <div class="sw">Já tem conta? <button type="button" class="lnk" onclick="tab('login')">Entrar</button></div>
+        <div class="sw">Já tem conta? <a onclick="tab('login')">Entrar</a></div>
       </div>
 
       <div class="pane" id="pWelcome">
         <div class="welcome">
           <div class="big">🌱</div>
           <h3 id="wName">Bem-vindo(a)!</h3>
-          <p>Sua conta foi criada. Agora é só estudar, ganhar XP e desbloquear badges.</p>
-          <div class="bp">🏅 Badge desbloqueado: Eco-Iniciante</div>
+          <p>Sua conta foi criada. Agora é só responder aos quizzes, ganhar XP e desbloquear conquistas.</p>
+          <div class="bp">🏅 Conquista desbloqueada: Eco-Iniciante</div>
           <button class="btn btn-dark sub-btn" onclick="finish()">Começar agora →</button>
         </div>
       </div>
@@ -358,126 +366,546 @@
 </div>
 
 <script>
-/* In-memory state (no browser storage): resets on reload. */
-const users=[]; let me=null;
-const baseRank=[
-  {name:'Ana Beatriz', xp:1480},{name:'Rafael Costa', xp:1310},{name:'Marina Alves', xp:1190},
-  {name:'João Pedro', xp:980},{name:'Camila Rocha', xp:760}
+/* =====================================================================
+   1) CONFIGURAÇÃO DO FIREBASE  ← cole aqui os dados do SEU projeto
+   Console Firebase → Configurações do projeto → Seus apps → App da Web.
+   Esses valores NÃO são segredos: a segurança vem das Regras do Firestore
+   (arquivo firestore.rules) e dos "domínios autorizados" do Authentication.
+   Enquanto apiKey estiver vazio, o site roda em MODO DEMONSTRAÇÃO
+   (dados só na memória do navegador).
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+
+/* =====================================================================
+   2) CONTEÚDO: 60 QUESTÕES, XP, NÍVEIS E CONQUISTAS
+   ===================================================================== */
+// Banco de 60 questões — 12 por módulo. Formato: [enunciado, [alternativas], índiceCorreto, explicação]
+const MODULES = [
+  { id:'clima', icon:'🌡️', title:'Mudanças Climáticas', badge:'Guardião do Clima', q:[
+    ['Qual gás é o principal responsável pelo aquecimento global de origem humana?',['Dióxido de carbono (CO₂)','Oxigênio (O₂)','Nitrogênio (N₂)','Hélio (He)'],0,'O CO₂, emitido principalmente pela queima de combustíveis fósseis, é o gás de efeito estufa de origem humana mais abundante.'],
+    ['Qual é a meta central do Acordo de Paris para a temperatura média global?',['Limitar o aumento bem abaixo de 2 °C, buscando 1,5 °C','Reduzir a temperatura em 5 °C','Manter o aumento em até 10 °C','Eliminar toda variação de temperatura'],0,'Adotado em 2015, o acordo busca manter o aumento bem abaixo de 2 °C em relação ao período pré-industrial, com esforços para 1,5 °C.'],
+    ['Qual atividade é a maior fonte global de emissões de gases de efeito estufa?',['Queima de combustíveis fósseis','Reciclagem de papel','Energia solar','Reflorestamento'],0,'Petróleo, carvão e gás natural respondem pela maior parte das emissões globais.'],
+    ['O que é "pegada de carbono"?',['O total de gases de efeito estufa gerados por uma pessoa, produto ou atividade','O peso de uma árvore adulta','A quantidade de carvão em uma mina','Um tipo de crédito bancário'],0,'É a medida das emissões associadas a uma pessoa, empresa, produto ou evento, em geral expressa em CO₂ equivalente.'],
+    ['Qual atividade é uma importante fonte de emissão de metano (CH₄)?',['Pecuária bovina','Energia eólica','Transporte a pé','Painéis solares'],0,'A digestão de ruminantes e a decomposição de resíduos em aterros liberam metano, um gás de forte efeito estufa.'],
+    ['Qual tratado, assinado em 1987, reduziu as substâncias que destroem a camada de ozônio?',['Protocolo de Montreal','Protocolo de Kyoto','Convenção de Basileia','Tratado da Antártida'],0,'O Protocolo de Montreal eliminou gradualmente os CFCs e é citado como um dos acordos ambientais mais bem-sucedidos.'],
+    ['Em qual cidade brasileira foi realizada a COP30, a conferência do clima da ONU de 2025?',['Belém','Rio de Janeiro','Brasília','Manaus'],0,'A COP30 aconteceu em Belém (PA), em novembro de 2025.'],
+    ['Sobre o efeito estufa natural, é correto afirmar que ele:',['É essencial para manter a Terra habitável','Não existe sem a ação humana','Só ocorre nos polos','Deixaria o planeta mais frio se fosse intensificado'],0,'Sem o efeito estufa natural, a temperatura média da Terra seria cerca de 33 °C mais baixa. O problema é a intensificação causada pelas emissões humanas.'],
+    ['Qual destas é uma fonte de energia renovável?',['Solar','Carvão mineral','Petróleo','Gás natural'],0,'Solar, eólica, hídrica e biomassa são renováveis; carvão, petróleo e gás são fósseis.'],
+    ['Por que o desmatamento contribui para as mudanças climáticas?',['Libera o carbono armazenado nas árvores e reduz a capacidade de absorver CO₂','Porque as árvores produzem CO₂ em excesso','Porque aumenta a quantidade de oxigênio','Não tem relação com o clima'],0,'A queima e a decomposição da vegetação liberam carbono, e menos árvores significam menos CO₂ removido da atmosfera.'],
+    ['O que é o IPCC?',['O painel científico da ONU sobre mudanças climáticas','Uma empresa de energia solar','Um tratado de comércio','Um programa de reciclagem'],0,'O Painel Intergovernamental sobre Mudanças Climáticas reúne cientistas que avaliam o conhecimento sobre o clima.'],
+    ['Quais fatores explicam o aumento do nível do mar?',['Derretimento de geleiras e expansão térmica da água','Aumento das chuvas em desertos','Maior número de rios','Apenas a atração da Lua'],0,'A água mais quente ocupa mais volume, e o gelo continental que derrete soma água aos oceanos.'],
+  ]},
+  { id:'bio', icon:'🦋', title:'Biodiversidade e Ecossistemas', badge:'Guardião da Biodiversidade', q:[
+    ['Qual é o maior bioma brasileiro em extensão?',['Amazônia','Cerrado','Pampa','Caatinga'],0,'A Amazônia ocupa quase metade do território brasileiro.'],
+    ['Qual bioma é exclusivamente brasileiro?',['Caatinga','Cerrado','Pantanal','Pampa'],0,'A Caatinga existe apenas no Brasil, concentrada principalmente no Nordeste.'],
+    ['Qual bioma perdeu a maior parte da cobertura original e é considerado hotspot de biodiversidade?',['Mata Atlântica','Pantanal','Amazônia','Pampa'],0,'A Mata Atlântica abriga enorme diversidade de espécies, mas restou apenas uma pequena fração da sua vegetação original.'],
+    ['Qual bioma é uma das maiores planícies alagáveis do planeta?',['Pantanal','Caatinga','Mata Atlântica','Cerrado'],0,'O Pantanal inunda sazonalmente e abriga grande concentração de fauna.'],
+    ['Na cadeia alimentar, o que são os produtores?',['Seres como plantas e algas que fazem fotossíntese','Animais carnívoros','Fungos decompositores','Animais herbívoros'],0,'Os produtores transformam energia solar em matéria orgânica e sustentam toda a cadeia.'],
+    ['O que é uma espécie endêmica?',['Uma espécie que ocorre naturalmente só em determinada região','Uma espécie que já foi extinta','Uma espécie trazida de outro país','Uma espécie doméstica'],0,'Endêmicas são restritas a uma área, o que as torna mais vulneráveis a mudanças naquele local.'],
+    ['Por que as abelhas e outros polinizadores são essenciais?',['Ajudam a reprodução de plantas e a produção de alimentos','Produzem gás oxigênio','Controlam a chuva','Limpam rios'],0,'Grande parte das culturas alimentares depende, em algum grau, da polinização por animais.'],
+    ['Qual organização mantém a Lista Vermelha de espécies ameaçadas?',['UICN (IUCN)','FIFA','OMC','FMI'],0,'A União Internacional para a Conservação da Natureza classifica o risco de extinção das espécies.'],
+    ['Qual bioma é chamado de "berço das águas" por abrigar nascentes de grandes bacias?',['Cerrado','Pampa','Caatinga','Manguezal'],0,'Do Cerrado nascem rios que alimentam bacias como a do São Francisco, a do Tocantins-Araguaia e a do Paraná.'],
+    ['O que são unidades de conservação?',['Áreas protegidas por lei para preservar a natureza','Depósitos de lixo reciclável','Fábricas de energia limpa','Zonas de pesca industrial'],0,'Parques nacionais, reservas e áreas de proteção ambiental são exemplos.'],
+    ['O que é uma espécie exótica invasora?',['Espécie levada para fora da sua área natural que ameaça as espécies nativas','Espécie nativa muito comum','Espécie protegida por lei','Espécie que vive só em cativeiro'],0,'Sem predadores naturais, ela pode se espalhar e competir com as espécies nativas.'],
+    ['Para que servem os corredores ecológicos?',['Conectar fragmentos de habitat para permitir o deslocamento de animais','Facilitar o trânsito de veículos','Armazenar água da chuva','Aumentar áreas de cultivo'],0,'Eles reduzem o isolamento das populações e ajudam a manter a diversidade genética.'],
+  ]},
+  { id:'res', icon:'♻️', title:'Gestão de Resíduos Sólidos', badge:'Guardião dos Resíduos', q:[
+    ['Na coleta seletiva, qual é a cor da lixeira destinada ao papel?',['Azul','Vermelha','Verde','Amarela'],0,'Papel e papelão: azul.'],
+    ['Qual é a cor da lixeira destinada ao plástico?',['Vermelha','Azul','Marrom','Preta'],0,'Plástico: vermelha.'],
+    ['Qual é a cor da lixeira destinada ao vidro?',['Verde','Amarela','Azul','Laranja'],0,'Vidro: verde.'],
+    ['Qual é a cor da lixeira destinada ao metal?',['Amarela','Verde','Marrom','Roxa'],0,'Metal: amarela.'],
+    ['Qual é a cor da lixeira destinada aos resíduos orgânicos?',['Marrom','Azul','Vermelha','Amarela'],0,'Orgânicos: marrom.'],
+    ['Como se chama a lei federal brasileira de 2010 que trata da gestão dos resíduos sólidos?',['Política Nacional de Resíduos Sólidos (PNRS)','Código Florestal','Lei da Mata Atlântica','Estatuto das Cidades'],0,'A Lei 12.305/2010 institui a PNRS, com princípios como responsabilidade compartilhada e logística reversa.'],
+    ['O que é compostagem?',['Transformar resíduos orgânicos em adubo','Queimar o lixo comum','Enterrar plástico','Derreter vidro'],0,'A decomposição controlada de restos de alimentos e folhas gera composto que enriquece o solo.'],
+    ['O que significam os "3 Rs" da sustentabilidade?',['Reduzir, reutilizar e reciclar','Retirar, reformar e revender','Recolher, rejeitar e reaproveitar','Reciclar, recusar e reciclar'],0,'A ordem importa: primeiro reduzir, depois reutilizar e, por fim, reciclar.'],
+    ['Qual é a principal diferença entre aterro sanitário e lixão?',['O aterro tem impermeabilização e tratamento de chorume e gases','O lixão trata o chorume','Não há diferença','O aterro só recebe plástico'],0,'Os lixões a céu aberto contaminam solo e água; o aterro sanitário foi projetado para controlar esses impactos.'],
+    ['O que é chorume?',['Líquido escuro resultante da decomposição de resíduos orgânicos','Gás produzido pela reciclagem','Tipo de adubo seco','Resíduo do vidro derretido'],0,'Se não for tratado, pode poluir o solo e as águas subterrâneas.'],
+    ['O que é logística reversa?',['O retorno de produtos e embalagens pós-consumo ao fabricante para destinação adequada','A entrega mais rápida de mercadorias','O transporte de lixo entre países','A compra de produtos usados'],0,'Pilhas, pneus e eletrônicos são exemplos de itens sujeitos à logística reversa.'],
+    ['Na hierarquia de gestão de resíduos, qual é a prioridade máxima?',['Não gerar e reduzir a geração','Enterrar em aterro','Incinerar','Exportar'],0,'Evitar a geração de resíduos é sempre a opção de menor impacto.'],
+  ]},
+  { id:'agua', icon:'💧', title:'Recursos Hídricos', badge:'Guardião das Águas', q:[
+    ['Aproximadamente qual porcentagem da água do planeta é doce?',['2,5%','25%','50%','97%'],0,'Cerca de 97,5% é salgada; da parte doce, grande fração está em geleiras e aquíferos.'],
+    ['Qual é a maior bacia hidrográfica do mundo?',['Bacia Amazônica','Bacia do Rio Nilo','Bacia do Paraná','Bacia do São Francisco'],0,'A bacia do Amazonas é a maior do planeta em volume de água e área.'],
+    ['O Aquífero Guarani é:',['Um dos maiores reservatórios subterrâneos de água doce do mundo','Um grande lago do Pantanal','Uma geleira andina','Um rio amazônico'],0,'Ele se estende por Brasil, Argentina, Paraguai e Uruguai.'],
+    ['Quais são as etapas principais do ciclo da água?',['Evaporação, condensação e precipitação','Fotossíntese, respiração e decomposição','Erosão, sedimentação e fusão','Extração, refino e distribuição'],0,'A água evapora, forma nuvens ao condensar e retorna como chuva ou neve.'],
+    ['Qual atividade é a maior consumidora de água doce no Brasil?',['A irrigação na agricultura','O uso doméstico','A geração de energia solar','A mineração de ouro'],0,'A irrigação responde pela maior parcela das retiradas de água do país.'],
+    ['Em que data se comemora o Dia Mundial da Água?',['22 de março','5 de junho','21 de setembro','1º de maio'],0,'A data foi instituída pela ONU. O dia 5 de junho é o Dia do Meio Ambiente.'],
+    ['O que é eutrofização?',['Excesso de nutrientes na água que causa proliferação de algas','Congelamento de lagos','Processo de dessalinização','Falta de oxigênio no ar'],0,'O excesso de nitrogênio e fósforo, muitas vezes vindo de esgoto e fertilizantes, reduz o oxigênio da água e mata peixes.'],
+    ['Qual é a importância da mata ciliar?',['Proteger as margens dos rios contra erosão e assoreamento','Aumentar a poluição','Reduzir a chuva','Secar nascentes'],0,'A vegetação nas margens filtra poluentes e mantém o solo firme.'],
+    ['O saneamento básico inclui:',['Água tratada, esgoto, drenagem e manejo de resíduos','Apenas a coleta de lixo','Apenas a energia elétrica','Apenas o transporte'],0,'Segundo a lei brasileira, são quatro serviços: abastecimento de água, esgotamento sanitário, limpeza urbana e drenagem.'],
+    ['Qual hábito ajuda a economizar água no dia a dia?',['Fechar a torneira ao escovar os dentes','Lavar calçadas com mangueira','Deixar o chuveiro aberto durante o banho todo','Descargas desnecessárias'],0,'Pequenas atitudes repetidas todos os dias somam milhares de litros economizados.'],
+    ['O que é o aproveitamento da água da chuva?',['Captar e armazenar a chuva para usos como limpeza e irrigação','Misturá-la ao esgoto','Desviá-la para o mar','Congelá-la'],0,'Reduz a demanda por água tratada em usos que não exigem potabilidade.'],
+    ['O que é dessalinização?',['Remoção do sal da água do mar para torná-la utilizável','Adição de sal à água','Tratamento de esgoto doméstico','Captação de água de rio'],0,'É uma alternativa em regiões áridas, mas consome muita energia.'],
+  ]},
+  { id:'cons', icon:'🛍️', title:'Consumo Sustentável', badge:'Guardião do Consumo', q:[
+    ['O que significa consumo consciente?',['Considerar os impactos ambientais e sociais antes de comprar','Comprar sempre o mais barato','Comprar o máximo possível','Evitar qualquer tipo de compra'],0,'É escolher produtos e quantidades pensando em necessidade, durabilidade e origem.'],
+    ['O que é obsolescência programada?',['Fabricar produtos para durarem menos e serem trocados mais cedo','Aumentar a vida útil dos produtos','Reciclar eletrônicos','Doar roupas usadas'],0,'A prática estimula novas compras e gera mais resíduos.'],
+    ['O que propõe a economia circular?',['Manter materiais em uso pelo maior tempo possível, reduzindo o desperdício','Extrair, produzir e descartar','Queimar o lixo para gerar energia','Produzir cada vez mais bens descartáveis'],0,'Em vez do modelo linear, busca reparar, reutilizar e reciclar.'],
+    ['O selo FSC indica:',['Produtos de madeira ou papel de manejo florestal responsável','Alimentos orgânicos','Eletrodomésticos econômicos','Produtos sem glúten'],0,'O selo do Conselho de Manejo Florestal certifica a origem responsável da matéria-prima.'],
+    ['Qual atitude ajuda a reduzir o desperdício de alimentos?',['Planejar as compras e aproveitar os alimentos integralmente','Comprar em excesso por promoção','Descartar as sobras','Preparar sempre mais do que o necessário'],0,'Planejamento e armazenamento correto evitam que comida estrague.'],
+    ['Qual é um dos impactos ambientais da "fast fashion"?',['Alto uso de recursos e grande geração de resíduos têxteis','Redução do consumo de água','Aumento da vida útil das roupas','Menos emissões de carbono'],0,'A produção rápida e em grande escala de roupas gera muito descarte.'],
+    ['Por que as lâmpadas de LED são mais sustentáveis?',['Consomem menos energia e duram mais','Esquentam mais que as incandescentes','Contêm mercúrio como as fluorescentes','Precisam ser trocadas com mais frequência'],0,'Gastam bem menos eletricidade e têm longa vida útil.'],
+    ['Qual forma de deslocamento emite menos CO₂ por pessoa?',['A pé ou de bicicleta','Carro com uma pessoa','Moto','Avião'],0,'Deslocamentos ativos praticamente não emitem gases de efeito estufa.'],
+    ['Qual Objetivo de Desenvolvimento Sustentável (ODS) trata de consumo e produção responsáveis?',['ODS 12','ODS 4','ODS 13','ODS 15'],0,'O ODS 12 busca assegurar padrões sustentáveis de produção e consumo.'],
+    ['O que é upcycling?',['Transformar resíduos ou objetos usados em produtos de maior valor','Jogar fora objetos antigos','Comprar produtos importados','Queimar resíduos'],0,'Por exemplo, transformar paletes em móveis ou jeans velhos em bolsas.'],
+    ['O Selo Procel nos eletrodomésticos indica:',['Eficiência energética','Produto 100% reciclável','Origem orgânica','Fabricação nacional'],0,'O selo destaca os aparelhos que consomem menos energia em cada categoria.'],
+    ['Por que usar sacolas reutilizáveis ajuda o meio ambiente?',['Reduz o consumo de plástico descartável','Aumenta a produção de plástico','Gera mais lixo','Polui mais o ar'],0,'Menos sacolas descartáveis significa menos resíduos plásticos no ambiente.'],
+  ]},
 ];
-const level=xp=>Math.floor(xp/100)+1;
-const fmt=n=>n.toLocaleString('pt-BR');
 
-/* ---------- AUTH ---------- */
-let lastFocus=null;
-function openAuth(m){lastFocus=document.activeElement;document.getElementById('ov').classList.add('open');tab(m);setTimeout(()=>{const f=document.querySelector(m==='login'?'#lEmail':'#rName');if(f)f.focus()},0)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ov').classList.contains('open'))closeAuth()});
-function closeAuth(){document.getElementById('ov').classList.remove('open');if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
-function tab(m){
-  document.getElementById('tabs').style.display='flex';
-  ['Login','Reg','Welcome'].forEach(p=>document.getElementById('p'+p).classList.remove('on'));
-  document.getElementById('tLogin').classList.toggle('on',m==='login');
-  document.getElementById('tReg').classList.toggle('on',m==='register');
-  document.getElementById(m==='login'?'pLogin':'pReg').classList.add('on');
-}
-function doRegister(e){
-  e.preventDefault();
-  const name=rName.value.trim(), email=rEmail.value.trim().toLowerCase(), p=rPass.value, p2=rPass2.value, h=document.getElementById('rHint');
-  if(p!==p2){h.textContent='As senhas não coincidem.';return}
-  if(users.some(u=>u.email===email)){h.textContent='Já existe uma conta com esse e-mail.';return}
-  h.textContent='';
-  me={name,email,pass:p,xp:0,done:false}; users.push(me);
-  document.getElementById('wName').textContent='Bem-vindo(a), '+name.split(' ')[0]+'!';
-  document.getElementById('tabs').style.display='none';
-  document.getElementById('pReg').classList.remove('on');
-  document.getElementById('pWelcome').classList.add('on');
-}
-function doLogin(e){
-  e.preventDefault();
-  const u=users.find(u=>u.email===lEmail.value.trim().toLowerCase()), h=document.getElementById('lHint');
-  if(!u){h.textContent='Nenhuma conta com esse e-mail. Crie uma conta primeiro.';return}
-  if(u.pass!==lPass.value){h.textContent='Senha incorreta.';return}
-  me=u; closeAuth(); refresh();
-}
-function doGoogle(){
-  let u=users.find(u=>u.email==='usuario@gmail.com');
-  if(!u){u={name:'Usuário Google',email:'usuario@gmail.com',pass:null,xp:0};users.push(u)}
-  me=u; closeAuth(); refresh();
-}
-function finish(){closeAuth();refresh();location.hash='#modulos'}
-function logout(){me=null;refresh()}
 
-/* ---------- RENDER ---------- */
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function refresh(){
-  const nr=document.getElementById('navRight');
-  if(me){
-    const ini=me.name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
-    nr.innerHTML=`<span class="xp-pill">${fmt(me.xp)} XP</span><span class="avatar">${esc(ini)}</span><button class="logout" onclick="logout()">Sair</button>`;
-    const lv=level(me.xp), into=me.xp%100;
-    progBox.innerHTML=`<div class="row"><span>Nível</span><b>${lv}</b></div>
-      <div class="row"><span>XP total</span><b>${fmt(me.xp)} XP</b></div>
-      <div class="row"><span>Próximo nível</span><b>${into} / 100 XP</b></div>
-      <div class="bar"><i style="width:${into}%"></i></div>`;
+
+const XP_PER_CORRECT = 5;       // por questão, apenas na 1ª vez que acerta
+const PASS_PERCENT   = 70;      // aprovação do módulo
+const XP_PER_LEVEL   = 100;
+const LEVELS = [
+  {n:1, title:'Semente',              em:'🌱'},
+  {n:2, title:'Broto',                em:'🌿'},
+  {n:3, title:'Guardião Verde',       em:'🛡️'},
+  {n:4, title:'Protetor da Natureza', em:'🦉'},
+  {n:5, title:'Mestre Sustentável',   em:'🌳'},
+  {n:6, title:'Lenda Verde',          em:'🌎'},
+];
+// Cada conquista concede XP extra, o que faz o nível subir.
+const ACHIEVEMENTS = [
+  {id:'iniciante', em:'🌱', name:'Eco-Iniciante',  desc:'Criou a conta.', xp:0},
+  {id:'primeiro',  em:'🎯', name:'Primeiro Acerto', desc:'Acertou a primeira questão.', xp:10},
+  {id:'sequencia', em:'🔥', name:'Sequência de 5',  desc:'5 acertos seguidos em um quiz.', xp:20},
+  ...MODULES.map(m => ({id:'mod_'+m.id, em:m.icon, name:m.badge, desc:'Concluiu o módulo '+m.title+' (≥ 70%).', xp:30})),
+  {id:'perfeito',  em:'💯', name:'Gabarito Perfeito', desc:'12 de 12 em qualquer módulo.', xp:20},
+  {id:'mestre',    em:'🏆', name:'Mestre Sustentável', desc:'Concluiu os 5 módulos.', xp:50},
+  ...LEVELS.slice(1).map(l => ({id:'nivel'+l.n, em:l.em, name:'Nível '+l.n+' — '+l.title, desc:'Chegou ao nível '+l.n+' ('+((l.n-1)*XP_PER_LEVEL)+' XP).', xp:0})),
+];
+const MAX_XP = 60*XP_PER_CORRECT + ACHIEVEMENTS.reduce((s,a)=>s+a.xp,0); // 550
+
+const levelOf = xp => Math.min(LEVELS.length, Math.floor(xp/XP_PER_LEVEL)+1);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const QID = (mi,qi) => mi.id+'-'+qi;   // ex.: "clima-3"
+// Módulos são liberados em sequência: o 1º é livre; os demais exigem aprovação (≥70%) no anterior.
+const unlocked = i => i===0 || (!!profile && profile.passed.includes(MODULES[i-1].id));
+
+/* =====================================================================
+   3) CAMADA DE DADOS: Firebase (nuvem) ou Demonstração (memória)
+   ===================================================================== */
+const LIVE = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+const emptyProfile = (name,email) => ({ name, email, xp:0, answered:[], passed:[], ach:['iniciante'], perfect:[] });
+
+let backend;      // objeto com a API usada pelo resto do site
+let user = null;  // {uid, name, email}
+let profile = null;
+
+const ERR = {
+  'auth/email-already-in-use':'Já existe uma conta com esse e-mail.',
+  'auth/invalid-credential':'E-mail ou senha incorretos.',
+  'auth/wrong-password':'E-mail ou senha incorretos.',
+  'auth/user-not-found':'E-mail ou senha incorretos.',
+  'auth/weak-password':'Senha muito fraca. Use pelo menos 8 caracteres.',
+  'auth/invalid-email':'E-mail inválido.',
+  'auth/too-many-requests':'Muitas tentativas. Aguarde um pouco e tente de novo.',
+  'auth/network-request-failed':'Sem conexão com o servidor. Verifique sua internet.',
+  'auth/popup-closed-by-user':'A janela do Google foi fechada antes de concluir.',
+  'auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere pop-ups e tente de novo.',
+  'auth/unauthorized-domain':'Este domínio não está autorizado no Firebase (Authentication → Configurações → Domínios autorizados).',
+  'auth/operation-not-allowed':'Esse método de login não está ativado no Firebase.',
+  'permission-denied':'O banco recusou a gravação (verifique as Regras do Firestore).',
+};
+const errMsg = e => ERR[e && e.code] || ('Não foi possível concluir: ' + ((e && e.message) || 'erro desconhecido'));
+
+/* ---------- Modo demonstração (sem servidor) ---------- */
+function makeDemoBackend(){
+  const users = new Map();    // email -> {uid,name,email,pass,profile}
+  let cb = ()=>{};
+  const pub = u => ({uid:u.uid,name:u.name,email:u.email});
+  return {
+    mode:'demo',
+    async init(){},
+    onAuth(fn){ cb = fn; fn(null); },
+    async register(name,email,pass){
+      if(users.has(email)) throw {code:'auth/email-already-in-use'};
+      const u={uid:'demo-'+(users.size+1),name,email,pass,profile:emptyProfile(name,email)};
+      users.set(email,u); cb(pub(u)); return {user:pub(u),profile:u.profile};
+    },
+    async login(email,pass){
+      const u=users.get(email); if(!u||u.pass!==pass) throw {code:'auth/invalid-credential'};
+      cb(pub(u)); return {user:pub(u),profile:u.profile};
+    },
+    async google(){
+      let u=users.get('usuario@gmail.com');
+      if(!u){u={uid:'demo-g',name:'Usuário Google',email:'usuario@gmail.com',pass:null,profile:emptyProfile('Usuário Google','usuario@gmail.com')};users.set(u.email,u)}
+      cb(pub(u)); return {user:pub(u),profile:u.profile};
+    },
+    async logout(){ cb(null); },
+    async loadProfile(uid){ for(const u of users.values()) if(u.uid===uid) return u.profile; return null; },
+    async saveProfile(uid,p){ for(const u of users.values()) if(u.uid===uid) u.profile=JSON.parse(JSON.stringify(p)); },
+    async ranking(){
+      const base=[['Ana Beatriz',480,12],['Rafael Costa',410,10],['Marina Alves',330,8],['João Pedro',250,6],['Camila Rocha',140,4]]
+        .map(([name,xp,ach])=>({uid:'x'+name,name,xp,ach,sample:true}));
+      const mine=[...users.values()].map(u=>({uid:u.uid,name:u.name,xp:u.profile.xp,ach:u.profile.ach.length}));
+      return base.concat(mine).sort((a,b)=>b.xp-a.xp||b.ach-a.ach||a.name.localeCompare(b.name)).slice(0,10);
+    },
+  };
+}
+
+/* ---------- Firebase: Authentication + Cloud Firestore ---------- */
+function makeFirebaseBackend(){
+  const V='10.12.2', base=`https://www.gstatic.com/firebasejs/${V}/`;
+  let app,auth,db,A,F;
+  return {
+    mode:'live',
+    async init(){
+      const [appM,authM,fsM] = await Promise.all([
+        import(base+'firebase-app.js'), import(base+'firebase-auth.js'), import(base+'firebase-firestore.js')]);
+      A=authM; F=fsM;
+      app = appM.initializeApp(FIREBASE_CONFIG);
+      auth = A.getAuth(app); db = F.getFirestore(app);
+    },
+    onAuth(fn){ A.onAuthStateChanged(auth, u => fn(u ? {uid:u.uid,name:u.displayName||(u.email||'').split('@')[0],email:u.email} : null)); },
+    async register(name,email,pass){
+      const cred = await A.createUserWithEmailAndPassword(auth,email,pass);
+      await A.updateProfile(cred.user,{displayName:name});
+      const profile = emptyProfile(name,email);
+      await this.saveProfile(cred.user.uid, profile, true);
+      return {user:{uid:cred.user.uid,name,email},profile};
+    },
+    async login(email,pass){
+      const cred = await A.signInWithEmailAndPassword(auth,email,pass);
+      return {user:{uid:cred.user.uid,name:cred.user.displayName||email,email}};
+    },
+    async google(){
+      const cred = await A.signInWithPopup(auth,new A.GoogleAuthProvider());
+      return {user:{uid:cred.user.uid,name:cred.user.displayName||cred.user.email,email:cred.user.email}};
+    },
+    async logout(){ await A.signOut(auth); },
+    async loadProfile(uid){
+      const snap = await F.getDoc(F.doc(db,'users',uid));
+      return snap.exists() ? snap.data() : null;
+    },
+    async saveProfile(uid,p,isNew){
+      const data = {...p, updatedAt:F.serverTimestamp()};
+      if(isNew) data.createdAt = F.serverTimestamp();
+      await F.setDoc(F.doc(db,'users',uid), data, {merge:true});
+      // Cópia pública mínima para o ranking (sem e-mail).
+      await F.setDoc(F.doc(db,'ranking',uid), {name:p.name, xp:p.xp, level:levelOf(p.xp), ach:p.ach.length, updatedAt:F.serverTimestamp()}, {merge:true});
+    },
+    async ranking(){
+      const q = F.query(F.collection(db,'ranking'), F.orderBy('xp','desc'), F.limit(10));
+      const snap = await F.getDocs(q);
+      return snap.docs.map(d=>({uid:d.id,...d.data()}));
+    },
+  };
+}
+
+/* =====================================================================
+   4) INTERFACE
+   ===================================================================== */
+function toast(html){
+  const el=document.createElement('div'); el.className='toast'; el.innerHTML=html;
+  $('toasts').appendChild(el); setTimeout(()=>el.remove(),5200);
+}
+
+let pendingSave=0, saveChain=Promise.resolve();
+// Salva em fila (uma gravação por vez, sempre do estado mais recente) para o ranking nunca "voltar" no tempo.
+function persist(){
+  if(!user||!profile) return saveChain;
+  const uid=user.uid, snap=JSON.parse(JSON.stringify(profile));
+  pendingSave++; renderNav();
+  saveChain = saveChain.then(async()=>{
+    try{ await backend.saveProfile(uid, snap); }
+    catch(e){ toast('⚠️ Não foi possível salvar seu progresso na nuvem. '+esc(errMsg(e))); }
+    pendingSave--; renderNav(); loadRanking();
+  });
+  return saveChain;
+}
+
+// Concede as conquistas de nível já alcançadas e avisa se o nível subiu.
+function syncLevel(levelBefore, silent){
+  if(!profile) return;
+  const lv=levelOf(profile.xp);
+  for(let n=2;n<=lv;n++){ const id='nivel'+n; if(!profile.ach.includes(id)) profile.ach.push(id); }
+  if(!silent && lv>levelBefore){
+    const L=LEVELS[lv-1];
+    toast(`${L.em} Você subiu para o <b>nível ${lv} — ${esc(L.title)}</b>! Conquista desbloqueada.`);
+  }
+}
+
+function renderNav(){
+  const nr=$('navRight');
+  if(user){
+    const ini=user.name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
+    nr.innerHTML=`${pendingSave?'<span class="saving">salvando…</span>':''}<span class="xp-pill">${profile?profile.xp:0} XP</span><span class="avatar" title="${esc(user.name)}">${esc(ini)}</span><button class="logout" onclick="logout()">Sair</button>`;
   }else{
-    nr.innerHTML=`<button class="btn btn-outline btn-sm" onclick="openAuth('login')">Entrar</button><button class="btn btn-light btn-sm" onclick="openAuth('register')">Cadastrar</button>`;
-    progBox.innerHTML='<p style="font-size:.9rem;color:#5a4a1c">Crie sua conta ou entre para acompanhar nível e XP.</p>';
+    nr.innerHTML=`<button class="btn btn-outline btn-sm" onclick="openAuth('login')">Entrar</button><button class="btn btn-light btn-sm" onclick="openAuth('register')">Sign Up</button>`;
   }
-  const xp=me?me.xp:0;
-  const A=[['🌱','Eco-Iniciante',!!me],['🍃','Verde Ativo',xp>=30],['🔥','Streak 7 dias',false],['🛡️','Guardião Verde',xp>=100],['🌳','Mestre',xp>=500]];
-  achRow.innerHTML=A.map(a=>`<div class="ach ${a[2]?'':'off'}"><span>${a[2]?a[0]:'🔒'}</span>${a[1]}</div>`).join('');
-  const list=baseRank.map(r=>({...r}));
-  users.forEach(u=>list.push({name:u.name,xp:u.xp,me:u===me}));
-  list.sort((a,b)=>b.xp-a.xp);
-  rankBody.innerHTML=list.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${esc(r.name)}${r.me?' (você)':''}</td><td>${level(r.xp)}</td><td>${fmt(r.xp)}</td></tr>`).join('');
-  userCount.textContent=users.length?`1.200+ (+${users.length} nesta sessão)`:'1.200+';
 }
 
-/* ---------- QUIZ ---------- */
-const Q=[
-  {q:'Qual gás é o principal responsável pelo aquecimento global de origem humana?',o:['Dióxido de carbono (CO₂)','Oxigênio (O₂)','Nitrogênio (N₂)','Hélio (He)'],a:0},
-  {q:'Qual acordo internacional de 2015 busca limitar o aumento da temperatura global?',o:['Protocolo de Montreal','Acordo de Paris','Convenção de Basileia','Tratado da Antártida'],a:1},
-  {q:'Qual atividade é a maior fonte global de emissões de gases de efeito estufa?',o:['Queima de combustíveis fósseis','Reciclagem de papel','Energia solar','Reflorestamento'],a:0},
-  {q:'O que é “pegada de carbono”?',o:['O peso de uma árvore adulta','O total de gases de efeito estufa gerados por uma pessoa ou atividade','A quantidade de carvão em uma mina','Um tipo de crédito bancário'],a:1}
-];
-let qi=0, sel=null, score=0, answered=false;
-function renderQ(){
-  const el=document.getElementById('quizBody');
-  if(qi>=Q.length){
-    const pct=Math.round(score/Q.length*100), pass=pct>=70;
-    let msg='';
-    if(pass){
-      if(me){me.xp+=30;msg=`Você ganhou <b>+30 XP</b>!`}
-      else msg=`Você atingiu a nota, mas precisa <button type="button" class="lnk" onclick="openAuth('register')">criar uma conta</button> para receber os 30 XP.`;
-    } else msg='É preciso 70% de acerto para ganhar XP. Tente de novo!';
-    el.innerHTML=`<div style="text-align:center;padding:20px 0"><div style="font-size:3rem">${pass?'🎉':'📘'}</div>
-      <h3 style="margin:8px 0">${score} de ${Q.length} acertos (${pct}%)</h3><p style="color:var(--muted);margin-bottom:18px">${msg}</p>
-      <button class="btn btn-dark" onclick="qi=0;score=0;renderQ()">Refazer quiz</button></div>`;
-    refresh(); return;
+function renderProgress(){
+  const xp = profile ? profile.xp : 0;
+  const lv = levelOf(xp), L = LEVELS[lv-1], into = lv>=LEVELS.length ? 0 : xp % XP_PER_LEVEL;
+  const next = lv>=LEVELS.length ? 'Nível máximo alcançado!' : `${into} / ${XP_PER_LEVEL} XP para o nível ${lv+1}`;
+  $('progBox').innerHTML = user ? `
+    <div class="lvl-head"><div class="lvl-badge"><small>NÍVEL</small><b>${lv}</b></div>
+      <div><div class="lvl-title">${L.em} ${esc(L.title)}</div><div class="lvl-sub">${xp} XP no total · ${next}</div></div></div>
+    <div class="bar"><i style="width:${lv>=LEVELS.length?100:into}%"></i></div>
+    <div class="lvl-track">${LEVELS.map(l=>`<div class="lvl-step ${lv>=l.n?'on':''}">${l.em}<br>${esc(l.title)}</div>`).join('')}</div>`
+  : `<p style="font-size:.9rem;color:#5a4a1c">Crie sua conta ou entre para acompanhar nível, XP e conquistas.</p>
+     <div class="lvl-track">${LEVELS.map(l=>`<div class="lvl-step">${l.em}<br>${esc(l.title)}</div>`).join('')}</div>`;
+
+  $('modProg').innerHTML = MODULES.map(m=>{
+    const done = profile ? profile.answered.filter(id=>id.startsWith(m.id+'-')).length : 0;
+    const pass = profile && profile.passed.includes(m.id);
+    const idx = MODULES.indexOf(m), lock = !unlocked(idx);
+    return `<div style="${lock?'opacity:.55':''}"><div style="display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:5px"><span>${lock?'🔒':m.icon} ${esc(m.title)}</span><span style="color:var(--muted)">${lock?'bloqueado':(pass?'✅ concluído · ':'')+done+'/12 certas'}</span></div><div class="bar"><i style="width:${done/12*100}%"></i></div></div>`;
+  }).join('');
+
+  $('achGrid').innerHTML = ACHIEVEMENTS.map(a=>{
+    const on = profile && profile.ach.includes(a.id);
+    return `<div class="ach2 ${on?'':'off'}"><span class="em">${on?a.em:'🔒'}</span>${esc(a.name)}<small>${esc(a.desc)}</small>${a.xp?`<span class="xp">+${a.xp} XP</span>`:''}</div>`;
+  }).join('');
+  $('achTotal').textContent = ACHIEVEMENTS.length;
+}
+
+async function loadRanking(){
+  try{
+    let rows = await backend.ranking();
+    rows = rows.slice().sort((a,b)=>b.xp-a.xp||(b.ach||0)-(a.ach||0)||String(a.name).localeCompare(b.name));
+    const row=(pos,r,me)=>`<tr class="${me?'me':''}"><td>${pos}</td><td>${esc(r.name)}${me?' (você)':''}</td><td>${levelOf(r.xp)} · ${esc(LEVELS[levelOf(r.xp)-1].title)}</td><td>${r.ach!=null?r.ach:'—'}/${ACHIEVEMENTS.length}</td><td>${r.xp}</td></tr>`;
+    let html = rows.map((r,i)=>row(i+1,r,user&&r.uid===user.uid)).join('');
+    if(user && profile && !rows.some(r=>r.uid===user.uid))      // fora do top 10: mostra a sua linha mesmo assim
+      html += row('…',{name:user.name,xp:profile.xp,ach:profile.ach.length},true);
+    $('rankBody').innerHTML = html || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Ninguém pontuou ainda. Seja o primeiro!</td></tr>';
+  }catch(e){
+    $('rankBody').innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted)">Não foi possível carregar o ranking (${esc(errMsg(e))}).</td></tr>`;
   }
-  const q=Q[qi]; sel=null; answered=false;
-  el.innerHTML=`<div class="qm">Questão ${qi+1} de ${Q.length}</div>
-    <div class="qp"><i style="width:${(qi/Q.length)*100}%"></i></div>
-    <div class="qt">${q.q}</div>
-    ${q.o.map((t,i)=>`<button type="button" class="opt" aria-pressed="false" onclick="pick(${i},this)"><span>${'ABCD'[i]}) ${t}</span><span class="mk" aria-hidden="true"></span></button>`).join('')}
-    <div class="qf"><small>+30 XP ao concluir</small><button class="btn btn-dark" id="cBtn" disabled onclick="confirmQ()">Confirmar →</button></div>
-    <div class="fb" id="fb" role="status" aria-live="polite"></div>`;
 }
-function pick(i,el){
-  if(answered)return; sel=i;
-  document.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');o.setAttribute('aria-pressed','false')}); el.classList.add('sel'); el.setAttribute('aria-pressed','true');
-  document.getElementById('cBtn').disabled=false;
+
+/* ---------- Autenticação ---------- */
+function openAuth(m){ $('ov').classList.add('open'); tab(m); }
+function closeAuth(){ $('ov').classList.remove('open'); }
+function tab(m){
+  $('tabs').style.display='flex';
+  ['Login','Reg','Welcome'].forEach(p=>$('p'+p).classList.remove('on'));
+  $('tLogin').classList.toggle('on',m==='login'); $('tReg').classList.toggle('on',m==='register');
+  $(m==='login'?'pLogin':'pReg').classList.add('on');
 }
-function confirmQ(){
-  if(sel===null)return;
-  const q=Q[qi], opts=document.querySelectorAll('.opt'); answered=true;
-  opts[q.a].classList.add('ok'); opts[q.a].querySelector('.mk').textContent='✓';
-  const right=sel===q.a;
-  if(right)score++; else {opts[sel].classList.add('no');opts[sel].querySelector('.mk').textContent='✕'}
-  const fb=document.getElementById('fb'); fb.style.color=right?'#2c7a34':'#a04a44';
-  fb.textContent=right?'Resposta correta!':'Não foi dessa vez — a resposta certa está destacada.';
-  const b=document.getElementById('cBtn'); b.textContent=qi===Q.length-1?'Ver resultado →':'Próxima →'; b.onclick=()=>{qi++;renderQ()};
+const busy=(btn,on,txt)=>{btn.disabled=on; if(txt) btn.textContent=on?'Aguarde…':txt;};
+
+async function doRegister(e){
+  e.preventDefault();
+  const name=$('rName').value.trim(), email=$('rEmail').value.trim().toLowerCase(), p=$('rPass').value, p2=$('rPass2').value, h=$('rHint');
+  h.className='hint'; h.textContent='';
+  if(p.length<8){h.textContent='A senha deve ter pelo menos 8 caracteres.';return}
+  if(p!==p2){h.textContent='As senhas não coincidem.';return}
+  busy($('rBtn'),true,'Criar conta →');
+  try{
+    const r = await backend.register(name,email,p);
+    user=r.user; profile=r.profile; refreshAll();
+    $('wName').textContent='Bem-vindo(a), '+name.split(' ')[0]+'!';
+    $('tabs').style.display='none'; $('pReg').classList.remove('on'); $('pWelcome').classList.add('on');
+  }catch(err){ h.textContent=errMsg(err); }
+  busy($('rBtn'),false,'Criar conta →');
 }
-renderQ(); refresh();
+async function doLogin(e){
+  e.preventDefault();
+  const h=$('lHint'); h.textContent='';
+  busy($('lBtn'),true,'Entrar →');
+  try{
+    const r = await backend.login($('lEmail').value.trim().toLowerCase(), $('lPass').value);
+    if(!LIVE){ user=r.user; profile=r.profile; refreshAll(); }   // no modo live, onAuth carrega o perfil
+    closeAuth();
+  }catch(err){ h.textContent=errMsg(err); }
+  busy($('lBtn'),false,'Entrar →');
+}
+async function doGoogle(){
+  const hs=[$('lHint'),$('rHint')]; hs.forEach(h=>h.textContent='');
+  try{
+    const r = await backend.google();
+    if(!LIVE){ user=r.user; profile=r.profile; refreshAll(); }
+    closeAuth();
+  }catch(err){ const t=errMsg(err); hs.forEach(h=>h.textContent=t); }
+}
+function finish(){ closeAuth(); location.hash='#desafios'; }
+async function logout(){
+  await backend.logout();
+  if(!LIVE){ user=null; profile=null; refreshAll(); }
+}
+function refreshAll(){
+  renderNav(); renderProgress(); loadRanking();
+  if(!unlocked(cur)) startModule(0); else { renderTabs(); if(session && session.cur && !session.cur.done) {/* mantém a questão atual */} }
+}
+
+// Chamado pelo Firebase (ou pela demo) quando o estado de login muda.
+async function onAuthChange(u){
+  if(!u){ user=null; profile=null; refreshAll(); return; }
+  user=u;
+  try{
+    let p = await backend.loadProfile(u.uid);
+    if(!p){ p = emptyProfile(u.name,u.email); await backend.saveProfile(u.uid,p,true); }   // 1º login com Google
+    // garante campos novos em perfis antigos
+    profile = {...emptyProfile(u.name,u.email), ...p};
+    syncLevel(1,true);
+  }catch(e){
+    profile = emptyProfile(u.name,u.email);
+    toast('⚠️ Não foi possível carregar seu progresso salvo. '+esc(errMsg(e)));
+  }
+  refreshAll();
+}
+
+/* ---------- Quiz ---------- */
+let cur = 0;          // módulo ativo
+let session = null;   // estado do quiz em andamento
+
+function renderTabs(){
+  $('mtabs').innerHTML = MODULES.map((m,i)=>{
+    const ok = profile && profile.passed.includes(m.id), lock=!unlocked(i);
+    return `<button class="mtab ${i===cur?'on':''}" style="${lock?'opacity:.55':''}" title="${lock?'Conclua o módulo anterior com 70% ou mais para liberar':''}" onclick="startModule(${i})">${lock?'🔒':m.icon} ${esc(m.title)}${ok?' <span class="ck">✅</span>':''}</button>`;
+  }).join('');
+}
+
+function startModule(i){
+  if(!unlocked(i)){
+    toast(user ? '🔒 Conclua o módulo <b>'+esc(MODULES[i-1].title)+'</b> com 70% ou mais para liberar este.' : '🔒 Entre na sua conta e conclua o módulo anterior para liberar este.');
+    return;
+  }
+  cur=i;
+  const m=MODULES[i];
+  session = { i:0, hits:0, streak:0, bestStreak:0, answers:0, items: shuffle(m.q.map((q,qi)=>({qi,q}))) };
+  renderTabs(); renderQuestion();
+}
+
+function renderQuestion(){
+  const m=MODULES[cur];
+  $('quizHead').textContent = `Quiz: ${m.title}`;
+  const s=session;
+  if(s.i>=s.items.length) return renderResult();
+  const {qi,q} = s.items[s.i];
+  const opts = shuffle(q[1].map((t,idx)=>({t,ok:idx===q[2]})));
+  s.cur = {qi, opts, done:false, sel:null, q};
+  const already = profile && profile.answered.includes(QID(m,qi));
+  $('quizBody').innerHTML = `
+    <div class="qinfo"><span>Questão ${s.i+1} de ${s.items.length}</span><span>${already?'✔ você já acertou esta antes (sem XP extra)':'+'+XP_PER_CORRECT+' XP se acertar'}</span></div>
+    <div class="qp"><i style="width:${s.i/s.items.length*100}%"></i></div>
+    <div class="qt">${esc(q[0])}</div>
+    ${opts.map((o,k)=>`<div class="opt" role="button" tabindex="0" data-k="${k}"><span>${'ABCD'[k]}) ${esc(o.t)}</span><span class="mk"></span></div>`).join('')}
+    <div class="qf"><small>${user?'Seu progresso é salvo automaticamente':'Entre para salvar seu XP'}</small><button class="btn btn-dark" id="cBtn" disabled>Confirmar →</button></div>
+    <div id="fb"></div>`;
+  document.querySelectorAll('#quizBody .opt').forEach(el=>{
+    const pick=()=>pickOpt(+el.dataset.k);
+    el.addEventListener('click',pick);
+    el.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();} });
+  });
+  $('cBtn').addEventListener('click',confirmAnswer);
+}
+
+function pickOpt(k){
+  const c=session.cur; if(c.done) return;
+  c.sel=k;
+  document.querySelectorAll('#quizBody .opt').forEach((o,i)=>o.classList.toggle('sel',i===k));
+  $('cBtn').disabled=false;
+}
+
+function grant(id){            // concede conquista + XP; devolve o XP ganho
+  if(!profile || profile.ach.includes(id)) return 0;
+  const a=ACHIEVEMENTS.find(x=>x.id===id);
+  profile.ach.push(id); profile.xp+=a.xp;
+  toast(`${a.em} Conquista desbloqueada: <b>${esc(a.name)}</b>${a.xp?` (+${a.xp} XP)`:''}`);
+  return a.xp;
+}
+
+function confirmAnswer(){
+  const s=session, c=s.cur, m=MODULES[cur]; if(c.sel===null||c.done) return;
+  c.done=true; s.answers++;
+  const right = c.opts[c.sel].ok;
+  document.querySelectorAll('#quizBody .opt').forEach((o,i)=>{
+    if(c.opts[i].ok){o.classList.add('ok'); o.querySelector('.mk').textContent='✓';}
+    else if(i===c.sel){o.classList.add('no'); o.querySelector('.mk').textContent='✕';}
+  });
+  let gained=0, levelBefore = levelOf(profile?profile.xp:0);
+  if(right){
+    s.hits++; s.streak++; s.bestStreak=Math.max(s.bestStreak,s.streak);
+    if(profile){
+      const id=QID(m,c.qi);
+      if(!profile.answered.includes(id)){ profile.answered.push(id); profile.xp+=XP_PER_CORRECT; gained+=XP_PER_CORRECT; }
+      gained += grant('primeiro');
+      if(s.streak>=5) gained += grant('sequencia');
+    }
+  } else s.streak=0;
+
+  $('fb').innerHTML = `<div class="expl ${right?'':'bad'}"><b>${right?'Resposta correta!':'Não foi dessa vez.'}</b>${gained?`<span class="gain">+${gained} XP</span>`:''}<br>${esc(c.q[3])}</div>`;
+  const b=$('cBtn'); b.disabled=false; b.textContent = s.i===s.items.length-1 ? 'Ver resultado →' : 'Próxima →';
+  b.replaceWith(b.cloneNode(true));
+  $('cBtn').addEventListener('click',()=>{ s.i++; renderQuestion(); });
+
+  if(profile){
+    syncLevel(levelBefore);
+    renderNav(); renderProgress(); persist();
+  }
+}
+
+function renderResult(){
+  const s=session, m=MODULES[cur], total=s.items.length;
+  const pct=Math.round(s.hits/total*100), pass=pct>=PASS_PERCENT;
+  let extra='';
+  if(profile){
+    const lvBefore=levelOf(profile.xp); let g=0;
+    if(pass && !profile.passed.includes(m.id)){ profile.passed.push(m.id); g+=grant('mod_'+m.id); }
+    if(s.hits===total) g+=grant('perfeito');
+    if(MODULES.every(x=>profile.passed.includes(x.id))) g+=grant('mestre');
+    syncLevel(lvBefore);
+    if(g) extra=`<p style="margin:8px 0 14px"><span class="gain">+${g} XP em conquistas</span></p>`;
+    renderNav(); renderProgress(); renderTabs(); persist();
+  } else {
+    extra=`<p style="color:var(--muted);margin-bottom:14px">Você ainda não está logado, então este resultado <b>não rendeu XP</b>. <a style="color:var(--dark);text-decoration:underline;cursor:pointer" onclick="openAuth('register')">Crie uma conta grátis</a> para guardar seu progresso.</p>`;
+  }
+  const hasNext = cur+1<MODULES.length, nextOk = hasNext && unlocked(cur+1);
+  const nextBtn = nextOk
+    ? `<button class="btn btn-dark" style="background:var(--mid)" onclick="startModule(${cur+1})">Próximo: ${esc(MODULES[cur+1].title)} →</button>`
+    : hasNext ? `<button class="btn btn-dark" style="background:#9aa89a" disabled>🔒 ${esc(MODULES[cur+1].title)} — exige ≥ 70% neste módulo${user?'':' e conta'}</button>`
+              : `<a href="#ranking"><button class="btn btn-dark" style="background:var(--mid)">Ver ranking →</button></a>`;
+  $('quizBody').innerHTML = `<div style="text-align:center;padding:14px 0">
+    <div style="font-size:3rem">${pass?'🎉':'📘'}</div>
+    <h3 style="margin:8px 0">${s.hits} de ${total} acertos (${pct}%)</h3>
+    <p style="color:var(--muted);margin-bottom:6px">${pass?'Módulo concluído! Você atingiu 70% ou mais.':'É preciso 70% de acerto para concluir o módulo. Tente de novo!'}</p>
+    ${extra}
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-dark" onclick="startModule(${cur})">Refazer módulo</button>
+      ${nextBtn}
+    </div></div>`;
+}
+
+/* =====================================================================
+   5) INICIALIZAÇÃO
+   ===================================================================== */
+(async function main(){
+  $('achTotal').textContent = ACHIEVEMENTS.length;
+  $('ctaStart').onclick = () => user ? (location.hash='#desafios') : openAuth('register');
+  startModule(0); renderProgress(); renderNav();
+
+  backend = LIVE ? makeFirebaseBackend() : makeDemoBackend();
+  const banner=$('modeBanner');
+  if(LIVE){
+    banner.className='mode-banner live'; banner.textContent='☁️ Conectado ao Firebase: contas e progresso são salvos na nuvem.';
+    $('rankSub').textContent='Os 10 agentes com mais XP. Atualizado a cada pontuação.';
+    $('rankNote').textContent='';
+  }else{
+    banner.textContent='⚠️ Modo demonstração: o Firebase ainda não foi configurado, então contas e progresso ficam só nesta aba e somem ao recarregar. Veja o passo a passo no arquivo LEIA-ME.md.';
+    $('rankSub').textContent='Os 10 agentes com mais XP.';
+    $('rankNote').textContent='Os cinco primeiros nomes são dados de exemplo (modo demonstração).';
+  }
+  try{
+    await backend.init();
+    backend.onAuth(onAuthChange);
+  }catch(e){
+    banner.className='mode-banner'; banner.textContent='⚠️ Não foi possível conectar ao Firebase ('+errMsg(e)+'). Conferindo a configuração, o site continua em modo demonstração.';
+    backend = makeDemoBackend(); await backend.init(); backend.onAuth(onAuthChange);
+  }
+})();
 </script>
 </body>
 </html>
