@@ -1,0 +1,41 @@
+# Ambiente local completo: API + MongoDB 7 + Redis 7
+# Uso: docker compose up --build   (depois, em outro terminal: docker compose exec api npm run seed)
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/ecolearn
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: dev-access-secret-troque-em-producao-0123456789
+      JWT_REFRESH_SECRET: dev-refresh-secret-troque-em-producao-0123456789
+      FRONTEND_URL: http://localhost:5173
+      CORS_ORIGINS: http://localhost:5173,https://lucaswolffteam.github.io
+      ADMIN_EMAIL: admin@ecolearn.local
+      ADMIN_PASSWORD: trocar-esta-senha-123
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+volumes:
+  mongo-data:
