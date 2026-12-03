@@ -1,6 +1,6 @@
 # Testes da EcoLearn
 
-Esta pasta reúne os roteiros de teste do site da EcoLearn que ainda temos em arquivo,
+Esta pasta reúne os roteiros de teste da EcoLearn que temos em arquivo,
 citados no TCC e no artigo "Desenvolvimento de uma plataforma web interativa para
 educação ambiental" (Seção 4).
 
@@ -11,8 +11,16 @@ testes/
 ├── acessibilidade/
 │   ├── audit.py                    # primeira auditoria, 26/11/2026 (axe-core 4.14.1, WCAG 2.0/2.1 A e AA)
 │   └── axe_resultado_inicial.json  # resultado da primeira auditoria, ANTES das correções
-└── seguranca/
-    └── xss.py                      # teste de XSS no ranking e da validação de senha
+├── seguranca/
+│   └── xss.py                      # teste de XSS no ranking e da validação de senha
+├── seguranca-servidor/             # verificações do servidor repetidas em 03/12/2026
+│   ├── npm-audit.txt
+│   ├── eslint-security.txt
+│   ├── eslint.config.js            # configuração usada (eslint-plugin-security, regras recomendadas)
+│   ├── testes-mocha.txt
+│   └── cobertura-c8.txt
+└── carga-servidor/
+    └── locustfile.py               # roteiro do teste de carga RECONSTRUÍDO, ainda não executado
 ```
 
 - **axe_resultado_inicial.json** é a saída da primeira auditoria (26/11/2026): quatro estados
@@ -23,13 +31,44 @@ testes/
   e ao banco de 60 perguntas. Na versão atual eles ainda rodam, mas os cadastros de teste
   criam contas reais no projeto Firebase.
 
-## O que não está aqui
+## Verificações do servidor repetidas em 03/12/2026
 
-O roteiro do Locust e os dados brutos do teste de carga do servidor (28/11/2026), além dos
-relatórios do npm audit, do eslint-plugin-security e do OWASP ZAP, **não estão neste
-repositório**. Os resultados desses testes estão descritos nos apêndices do TCC.
+As verificações de segurança e os testes automatizados do servidor foram rodados de novo em
+03/12/2026 sobre o código da pasta `backend/` deste repositório (Node.js 22.23, npm 10.9.9,
+ESLint 9.39.5 com eslint-plugin-security 3.0.1, Mocha 10.8.2 e c8 10.1.3):
 
-## Como rodar
+| Verificação | 28/11/2026 (TCC e artigo) | 03/12/2026 (esta pasta) |
+|---|---|---|
+| npm audit | 0 críticas, 3 altas, 3 moderadas | 0 críticas, 3 altas, 3 moderadas |
+| eslint-plugin-security | 0 erros, 13 alertas | 0 erros, 18 avisos (17 de segurança e 1 de comentário de configuração sem uso) |
+| Testes automatizados | 39 aprovados | 57 aprovados, 0 falhas |
+| Cobertura de linhas (c8) | 57,7% | 58,3% |
+
+Ao que tudo indica, as diferenças vêm do código: a pasta `backend/` publicada já inclui o
+quiz de 60 perguntas (por exemplo, `src/services/quiz.service.js` e `test/quiz.test.js`),
+que é posterior à versão auditada em 28/11/2026.
+O OWASP ZAP não foi repetido, porque exige o servidor em funcionamento com o MongoDB.
+
+Para repetir:
+
+```bash
+cd backend
+npm ci
+npm audit
+NODE_ENV=test npx c8 --reporter=text-summary mocha "test/**/*.test.js"
+npm i --no-save eslint@9 eslint-plugin-security@3
+cp ../testes/seguranca-servidor/eslint.config.js .
+npx eslint src
+```
+
+## Teste de carga do servidor
+
+O arquivo original do teste de 28/11/2026 e os dados brutos dele **não estão neste
+repositório**; os resultados estão nos apêndices do TCC. O `carga-servidor/locustfile.py`
+foi reconstruído em 03/12/2026 a partir da descrição do teste e conferido contra as rotas do
+código, mas **ainda não foi executado**. As instruções de uso estão no início do arquivo.
+
+## Como rodar os testes do site
 
 A partir da raiz do repositório, com Python 3 e Node.js instalados:
 
@@ -46,10 +85,3 @@ Os dois roteiros sobem um servidor local com o `index.html` da raiz e abrem o si
 Chromium. Para testar outra cópia do site, passe a pasta como argumento, por exemplo
 `python testes/seguranca/xss.py C:\caminho\do\site`.
 
-## Testes automatizados do servidor
-
-```bash
-cd backend
-npm ci
-npm test
-```
