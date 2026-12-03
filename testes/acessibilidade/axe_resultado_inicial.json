@@ -1,0 +1,283 @@
+{
+ "1_inicial": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "nodes": 13,
+    "sample": [
+     [
+      "nav > a[href$=\"#modulos\"]"
+     ],
+     [
+      "nav > a[href$=\"#desafios\"]"
+     ],
+     [
+      "a[href$=\"#ranking\"]"
+     ]
+    ],
+    "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #eaf2eb, background color: #2c7e32, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 3
+   }
+  ],
+  "passes": 15
+ },
+ "2_modal_cadastro": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "nodes": 14,
+    "sample": [
+     [
+      "nav > a[href$=\"#modulos\"]"
+     ],
+     [
+      "nav > a[href$=\"#desafios\"]"
+     ],
+     [
+      "a[href$=\"#ranking\"]"
+     ]
+    ],
+    "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #eaf2eb, background color: #2c7e32, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 6
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "nodes": 1
+   }
+  ],
+  "passes": 22
+ },
+ "3_boas_vindas": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "nodes": 13,
+    "sample": [
+     [
+      "nav > a[href$=\"#modulos\"]"
+     ],
+     [
+      "nav > a[href$=\"#desafios\"]"
+     ],
+     [
+      "a[href$=\"#ranking\"]"
+     ]
+    ],
+    "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #eaf2eb, background color: #2c7e32, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 6
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "nodes": 1
+   }
+  ],
+  "passes": 20
+ },
+ "4_plataforma_logado": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "nodes": 14,
+    "sample": [
+     [
+      "nav > a[href$=\"#modulos\"]"
+     ],
+     [
+      "nav > a[href$=\"#desafios\"]"
+     ],
+     [
+      "a[href$=\"#ranking\"]"
+     ]
+    ],
+    "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #eaf2eb, background color: #2c7e32, font size: 11.0pt (14.72px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 11
+   }
+  ],
+  "passes": 15
+ },
+ "layout": {
+  "desktop": {
+   "viewport": 1280,
+   "scrollWidth": 1280
+  },
+  "mobile": {
+   "viewport": 360,
+   "scrollWidth": 360
+  }
+ },
+ "jserrors": {
+  "desktop": [],
+  "mobile": []
+ },
+ "keyboard": [
+  [
+   "A",
+   "🎋 EcoLearn",
+   true
+  ],
+  [
+   "A",
+   "Módulos",
+   true
+  ],
+  [
+   "A",
+   "Desafios",
+   true
+  ],
+  [
+   "A",
+   "Ranking",
+   true
+  ],
+  [
+   "A",
+   "Sobre",
+   true
+  ],
+  [
+   "BUTTON",
+   "Entrar",
+   true
+  ],
+  [
+   "BUTTON",
+   "Sign Up",
+   true
+  ],
+  [
+   "BUTTON",
+   "Começar agora →",
+   true
+  ],
+  [
+   "A",
+   "Conhecer os módulos",
+   true
+  ],
+  [
+   "BUTTON",
+   "Conhecer os módulos",
+   true
+  ],
+  [
+   "A",
+   "🌡️\nMudanças Climáticas\n65% co",
+   true
+  ],
+  [
+   "BODY",
+   "🎋 EcoLearn\nMódulos\nDesafios\nR",
+   false
+  ],
+  [
+   "A",
+   "🎋 EcoLearn",
+   true
+  ],
+  [
+   "A",
+   "Módulos",
+   true
+  ],
+  [
+   "A",
+   "Desafios",
+   true
+  ],
+  [
+   "A",
+   "Ranking",
+   true
+  ],
+  [
+   "A",
+   "Sobre",
+   true
+  ],
+  [
+   "BUTTON",
+   "Entrar",
+   true
+  ],
+  [
+   "BUTTON",
+   "Sign Up",
+   true
+  ],
+  [
+   "BUTTON",
+   "Começar agora →",
+   true
+  ],
+  [
+   "A",
+   "Conhecer os módulos",
+   true
+  ],
+  [
+   "BUTTON",
+   "Conhecer os módulos",
+   true
+  ],
+  [
+   "A",
+   "🌡️\nMudanças Climáticas\n65% co",
+   true
+  ],
+  [
+   "BODY",
+   "🎋 EcoLearn\nMódulos\nDesafios\nR",
+   false
+  ],
+  [
+   "A",
+   "🎋 EcoLearn",
+   true
+  ]
+ ]
+}
