@@ -1,0 +1,36 @@
+
+backend/src/controllers/admin.controller.js
+   21:20   warning  Generic Object Injection Sink                     security/detect-object-injection
+   21:74   warning  Function Call Object Injection Sink               security/detect-object-injection
+   21:89   warning  Generic Object Injection Sink                     security/detect-object-injection
+   21:101  warning  Generic Object Injection Sink                     security/detect-object-injection
+  134:16   warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+
+backend/src/middlewares/error.js
+  7:1  warning  Unused eslint-disable directive (no problems were reported from 'no-unused-vars')
+
+backend/src/middlewares/validate.js
+  9:11  warning  Generic Object Injection Sink  security/detect-object-injection
+  9:25  warning  Generic Object Injection Sink  security/detect-object-injection
+  9:36  warning  Generic Object Injection Sink  security/detect-object-injection
+  9:55  warning  Generic Object Injection Sink  security/detect-object-injection
+
+backend/src/seeds/seed.js
+  79:63  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+
+backend/src/services/notification.service.js
+  23:41  warning  Generic Object Injection Sink  security/detect-object-injection
+
+backend/src/services/quiz.service.js
+  20:6   warning  Generic Object Injection Sink  security/detect-object-injection
+  20:12  warning  Generic Object Injection Sink  security/detect-object-injection
+  20:21  warning  Generic Object Injection Sink  security/detect-object-injection
+  20:27  warning  Generic Object Injection Sink  security/detect-object-injection
+
+backend/src/services/ranking.service.js
+   64:63  warning  Generic Object Injection Sink  security/detect-object-injection
+  152:9   warning  Generic Object Injection Sink  security/detect-object-injection
+
+✖ 18 problems (0 errors, 18 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
