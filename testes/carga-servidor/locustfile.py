@@ -50,7 +50,8 @@ class Estudante(HttpUser):
 
         mods = self.client.get("/api/v1/modules", name="GET /api/v1/modules").json()["modules"]
         modulo1 = min(mods, key=lambda m: m.get("order", 99))
-        det = self.client.get(f"/api/v1/modules/{modulo1['_id']}", name="GET /api/v1/modules/:id").json()
+        mod_id = modulo1.get("id") or modulo1.get("_id")  # a lista de módulos devolve o campo "id"
+        det = self.client.get(f"/api/v1/modules/{mod_id}", name="GET /api/v1/modules/:id").json()
         quiz = next(c for c in det["challenges"] if c["type"] == "quiz" and not c.get("locked"))
         self.quiz_id = quiz["_id"]
         q = self.client.get(f"/api/v1/challenges/{self.quiz_id}", name="GET /api/v1/challenges/:id").json()
