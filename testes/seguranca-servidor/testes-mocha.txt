@@ -1,0 +1,83 @@
+
+
+  Regras de gamificação (funções puras)
+    níveis
+      ✔ sobe de nível a cada 100 XP
+      ✔ calcula o XP dentro do nível atual
+    XP por conteúdo
+      ✔ artigo e infográfico = 10 XP; vídeo = 15 XP
+    datas (fuso de Brasília)
+      ✔ usa o dia de Brasília, não o UTC
+      ✔ soma dias atravessando mês e ano
+      ✔ a semana começa na segunda-feira
+    streak
+      ✔ primeiro acesso inicia a sequência sem bônus
+      ✔ mesmo dia não altera nada
+      ✔ dia seguinte incrementa e concede bônus
+      ✔ pular um dia reinicia a sequência
+      ✔ funciona na virada de mês
+    correção de quiz
+      ✔ aprova com 70% ou mais (7 de 10)
+      ✔ reprova abaixo de 70% (6 de 10)
+      ✔ 3 de 4 (75%) aprova; 2 de 4 (50%) reprova
+      ✔ questão sem resposta conta como errada
+      ✔ respeita a pontuação (points) de cada questão
+      ✔ quiz sem questões nunca aprova
+      ✔ devolve o gabarito e a explicação em cada item
+
+  API (sem banco de dados)
+    ✔ GET /health responde 503 quando o MongoDB não está conectado (49ms)
+    ✔ rota inexistente retorna 404 em JSON
+    ✔ cadastro rejeita senha curta (RNF02: validação de entrada)
+    ✔ cadastro rejeita e-mail inválido
+    ✔ login rejeita corpo com operador NoSQL (injeção)
+    ✔ rota protegida sem token retorna 401
+    ✔ token inválido retorna 401
+    ✔ rotas de admin exigem autenticação
+    ✔ ID inválido em parâmetro retorna 400
+    ✔ CSRF: POST com cookie de sessão sem X-Requested-With é bloqueado
+    ✔ CORS: origem não autorizada é bloqueada
+    ✔ login Google retorna 501 quando não configurado
+    ✔ envia cabeçalhos de segurança do Helmet
+
+  Modelos (validação offline)
+    Questão
+      ✔ rejeita correctIndex fora do intervalo das alternativas
+      ✔ rejeita menos de 2 alternativas
+      ✔ aceita uma questão válida
+    XP padrão
+      ✔ conteúdo: artigo 10, vídeo 15, infográfico 10
+      ✔ desafio: quiz 30, missão 50
+    Idempotência de pontuação
+      ✔ Score define índices únicos por (usuário, conteúdo), (usuário, desafio), (usuário, dia), (usuário, questão) e (usuário, conquista)
+    Usuário
+      ✔ toJSON não expõe hash de senha nem refresh tokens
+      ✔ exige e-mail e nome
+
+  Banco de questões
+    ✔ tem 5 módulos x 12 questões = 60
+    ✔ cada questão tem alternativas, gabarito válido e explicação
+
+  Regras do quiz (puras)
+    ✔ 15 conquistas, 6 níveis e XP máximo de 550
+    ✔ nível = floor(xp/100)+1, limitado a 6
+    ✔ aprovação: 9 de 12 (75%) passa; 8 de 12 (66,7%) não
+    ✔ módulos liberam em sequência
+    ✔ 1º acerto: +5 XP da questão e +10 da conquista "Primeiro Acerto"
+    ✔ acertar a mesma questão de novo não rende XP
+    ✔ errar não rende XP nem conquista
+    ✔ 5 acertos seguidos concedem "Sequência de 5" (+20 XP)
+    ✔ subir de nível concede a conquista de nível (0 XP)
+    ✔ aprovar o módulo concede o selo (+30) uma única vez
+    ✔ reprovado não conclui o módulo
+    ✔ concluir os 5 módulos concede "Mestre Sustentável" (+50)
+    ✔ jornada perfeita soma exatamente 550 XP e chega ao nível 6
+
+  Rotas /quiz (sem banco)
+    ✔ GET /api/v1/quiz/me exige autenticação
+    ✔ GET /api/v1/quiz/modules exige autenticação
+    ✔ POST start exige autenticação
+
+
+  57 passing (181ms)
+
