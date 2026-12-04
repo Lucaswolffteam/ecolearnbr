@@ -4,8 +4,11 @@ ATENÇÃO: este roteiro foi RECONSTRUÍDO em 03/12/2026 a partir da descrição 
 28/11/2026 (TCC, Seção 5.4 e Apêndice B.1; artigo, Seção 4.2) e conferido contra o código
 das rotas. O arquivo original do teste de 28/11/2026 não está no repositório.
 
+Preparação (fora da medição): o comando "criar-contas" cria as 500 contas e faz o login de
+cada uma, no máximo 4 ao mesmo tempo, e guarda os tokens em tokens.json (válidos por 1 hora).
+
 Fluxo de cada usuário virtual:
-  1. entra com uma conta já criada (POST /api/v1/auth/login);
+  1. usa o token da sua conta (sem tokens.json, entra com POST /api/v1/auth/login);
   2. abre uma vez o Módulo 1 (GET /api/v1/modules/:id) e o seu quiz (GET /api/v1/challenges/:id);
   3. repete até o fim do teste: lista os módulos (GET /api/v1/modules), responde ao quiz
      (POST /api/v1/challenges/:id/submit) e consulta o ranking (GET /api/v1/ranking),
@@ -23,8 +26,10 @@ Limitador de requisições: toda a carga sai de um único IP, e o limitador
 NODE_ENV: development por NODE_ENV: test no docker-compose.yml antes de subir o servidor.
 """
 import itertools
+import json
 import random
 import sys
+from pathlib import Path
 
 from locust import HttpUser, between, task
 
@@ -32,6 +37,8 @@ N_CONTAS = 500
 SENHA = "CargaEco#2026"
 EMAIL = "carga{:03d}@ecolearn.test"
 _contador = itertools.count()
+TOKENS = Path(__file__).with_name("tokens.json")
+_tokens = json.loads(TOKENS.read_text()) if TOKENS.exists() else None
 
 
 class Estudante(HttpUser):
@@ -39,13 +46,16 @@ class Estudante(HttpUser):
 
     def on_start(self):
         n = next(_contador) % N_CONTAS
-        r = self.client.post(
-            "/api/v1/auth/login?delivery=body",
-            json={"email": EMAIL.format(n), "password": SENHA},
-            name="POST /api/v1/auth/login",
-        )
-        r.raise_for_status()
-        token = r.json()["tokens"]["accessToken"]
+        if _tokens:
+            token = _tokens[n]
+        else:
+            r = self.client.post(
+                "/api/v1/auth/login?delivery=body",
+                json={"email": EMAIL.format(n), "password": SENHA},
+                name="POST /api/v1/auth/login",
+            )
+            r.raise_for_status()
+            token = r.json()["tokens"]["accessToken"]
         self.client.headers["Authorization"] = f"Bearer {token}"
 
         mods = self.client.get("/api/v1/modules", name="GET /api/v1/modules").json()["modules"]
@@ -72,7 +82,7 @@ class Estudante(HttpUser):
 
 
 def criar_contas(host):
-    """Cria as 500 contas de teste, no máximo 4 cadastros ao mesmo tempo (fora da medição)."""
+    """Cria as 500 contas e faz o login de cada uma, no máximo 4 ao mesmo tempo (fora da medição)."""
     from concurrent.futures import ThreadPoolExecutor
 
     import requests
@@ -85,9 +95,21 @@ def criar_contas(host):
         )
         return r.status_code
 
+    def entra(n):
+        r = requests.post(
+            f"{host}/api/v1/auth/login?delivery=body",
+            json={"email": EMAIL.format(n), "password": SENHA},
+            timeout=300,
+        )
+        r.raise_for_status()
+        return r.json()["tokens"]["accessToken"]
+
     with ThreadPoolExecutor(max_workers=4) as ex:
         codigos = list(ex.map(cria, range(N_CONTAS)))
-    print({c: codigos.count(c) for c in set(codigos)}, "(201 = criada, 409 = já existia)")
+        print({c: codigos.count(c) for c in set(codigos)}, "(201 = criada, 409 = já existia)")
+        tokens = list(ex.map(entra, range(N_CONTAS)))
+    TOKENS.write_text(json.dumps(tokens))
+    print(len(tokens), "tokens salvos em", TOKENS)
 
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "criar-contas":
