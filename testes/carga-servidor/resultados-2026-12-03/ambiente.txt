@@ -1,0 +1,12 @@
+criacao das contas: 119.6 s
+data: 03/12/2026 21:17
+commit do repositorio: 48c92e1
+processador: AMD Ryzen 7 5700X 8-Core Processor              (8 nucleos, 16 threads)
+memoria: 15.9 GB
+sistema: Microsoft Windows 11 Pro 10.0.26300
+docker: 29.9.3
+docker (CPUs e memoria disponiveis): 16 CPUs, 8287809536 bytes
+imagem do locust: locustio/locust:2.47.0
+comando: locust -f locustfile.py --headless -u 500 -r 8.33 -t 10m --host http://host.docker.internal:3000
+limitador de requisicoes: desligado com NODE_ENV=test (docker-compose.override.yml)
+codigo de saida do locust: 0 (1 = houve alguma falha de requisicao)

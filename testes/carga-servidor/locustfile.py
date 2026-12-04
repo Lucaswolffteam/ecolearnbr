@@ -3,6 +3,8 @@
 ATENÇÃO: este roteiro foi RECONSTRUÍDO em 03/12/2026 a partir da descrição do teste de
 28/11/2026 (TCC, Seção 5.4 e Apêndice B.1; artigo, Seção 4.2) e conferido contra o código
 das rotas. O arquivo original do teste de 28/11/2026 não está no repositório.
+Executado em 03/12/2026 no mesmo computador do teste original: os resultados estão em
+resultados-2026-12-03/ e são comparados com o teste de 28/11/2026 no README.md desta pasta.
 
 Preparação (fora da medição): o comando "criar-contas" cria as 500 contas e faz o login de
 cada uma, no máximo 4 ao mesmo tempo, e guarda os tokens em tokens.json (válidos por 1 hora).

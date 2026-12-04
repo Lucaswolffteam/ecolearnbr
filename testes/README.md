@@ -19,8 +19,12 @@ testes/
 │   ├── eslint.config.js            # configuração usada (eslint-plugin-security, regras recomendadas)
 │   ├── testes-mocha.txt
 │   └── cobertura-c8.txt
-└── carga-servidor/
-    └── locustfile.py               # roteiro do teste de carga RECONSTRUÍDO, ainda não executado
+└── carga-servidor/                 # teste de carga do servidor, executado em 03/12/2026
+    ├── README.md                   # resultados e comparação com o teste de 28/11/2026
+    ├── locustfile.py               # roteiro do Locust (reconstruído)
+    ├── rodar_teste_carga.ps1       # automação do teste no Windows (RODAR_TESTE.bat)
+    ├── resultados-2026-12-03/
+    └── resultados-2026-12-03-login-durante-o-teste/
 ```
 
 - **axe_resultado_inicial.json** é a saída da primeira auditoria (26/11/2026): quatro estados
@@ -63,10 +67,12 @@ npx eslint src
 
 ## Teste de carga do servidor
 
-O arquivo original do teste de 28/11/2026 e os dados brutos dele **não estão neste
-repositório**; os resultados estão nos apêndices do TCC. O `carga-servidor/locustfile.py`
-foi reconstruído em 03/12/2026 a partir da descrição do teste e conferido contra as rotas do
-código, mas **ainda não foi executado**. As instruções de uso estão no início do arquivo.
+O arquivo original do teste de 28/11/2026 e os dados brutos dele não foram guardados. O
+`carga-servidor/locustfile.py` foi reconstruído a partir da descrição do teste e **executado
+em 03/12/2026** no mesmo computador (Ryzen 7 5700X, 16 GB): 142.219 pedidos, 0 erros,
+237,3 pedidos por segundo e percentil 95 de 72 ms, contra 142.568 pedidos, 0 erros,
+237,7 pedidos por segundo e 59,9 ms em 28/11/2026. Os detalhes, os dados brutos e as
+instruções para repetir estão em `carga-servidor/README.md`.
 
 ## Como rodar os testes do site
 
